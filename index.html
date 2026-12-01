@@ -1,11 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Alexander Flores — ML Engineer</title>
-<meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="ML Engineer: LLM inference on Trainium2, GenAI on Vertex AI, MLOps, NLP. 10+ years from aerospace systems to custom silicon.">
+<link rel="canonical" href="https://lexfr377.github.io/portfolio/">
 <meta property="og:title" content="Alexander Flores — ML Engineer Portfolio">
 <meta property="og:description" content="LLM inference optimization on AWS Trainium2 · GenAI solution architecture on Google Cloud · 10 years of production ML">
 <meta property="og:type" content="website">
-<meta name="twitter:card" content="summary_large_image">
+<meta property="og:url" content="https://lexfr377.github.io/portfolio/">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0A0E1A" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#F0F4FF" media="(prefers-color-scheme: light)">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%2338BDF8'/%3E%3Cstop offset='1' stop-color='%23818CF8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='14' fill='url(%23g)'/%3E%3Ctext x='32' y='42' text-anchor='middle' font-family='monospace' font-size='26' font-weight='700' fill='%23fff'%3EAF%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<script>
+  document.documentElement.classList.add('js');
+  try {
+    var t = localStorage.getItem('theme');
+    if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t);
+  } catch (e) {}
+</script>
 <style>
 :root{
   --bg:#0A0E1A;--bg2:#0F1420;--surface:#141926;--surface2:#1A2130;--surface3:#1F2840;
@@ -20,8 +38,8 @@
   :root:not([data-theme="dark"]){
     --bg:#F0F4FF;--bg2:#E8EEF8;--surface:#FFFFFF;--surface2:#F4F7FE;--surface3:#EBF0FA;
     --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);
-    --fg:#0D1117;--fg-muted:#64748B;--fg-soft:#475569;
-    --accent:#0284C7;--accent2:#6366F1;--accent-dim:rgba(2,132,199,0.08);--accent-glow:rgba(2,132,199,0.15);
+    --fg:#0D1117;--fg-muted:#556274;--fg-soft:#475569;
+    --accent:#0369A1;--accent2:#6366F1;--accent-dim:rgba(3,105,161,0.08);--accent-glow:rgba(3,105,161,0.16);
     --green:#059669;--green-dim:rgba(5,150,105,0.08);
     color-scheme:light;
   }
@@ -29,8 +47,8 @@
 :root[data-theme="light"]{
   --bg:#F0F4FF;--bg2:#E8EEF8;--surface:#FFFFFF;--surface2:#F4F7FE;--surface3:#EBF0FA;
   --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);
-  --fg:#0D1117;--fg-muted:#64748B;--fg-soft:#475569;
-  --accent:#0284C7;--accent2:#6366F1;--accent-dim:rgba(2,132,199,0.08);--accent-glow:rgba(2,132,199,0.15);
+  --fg:#0D1117;--fg-muted:#556274;--fg-soft:#475569;
+  --accent:#0369A1;--accent2:#6366F1;--accent-dim:rgba(3,105,161,0.08);--accent-glow:rgba(3,105,161,0.16);
   --green:#059669;--green-dim:rgba(5,150,105,0.08);
   color-scheme:light;
 }
@@ -74,17 +92,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
   letter-spacing:-.02em;margin-bottom:28px;}
 .hero-arc{font-size:14.5px;color:var(--fg-soft);line-height:1.75;max-width:620px;margin-bottom:36px;}
 .hero-arc strong{color:var(--fg);font-weight:500;}
-
-/* TIMELINE */
-.timeline{display:flex;flex-wrap:wrap;gap:0;margin-bottom:40px;}
-.tl-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 18px;position:relative;}
-.tl-item:first-child{padding-left:0;}
-.tl-item+.tl-item::before{content:"";position:absolute;left:0;top:4px;width:1px;height:8px;background:var(--border2);}
-.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);}
-.tl-dot.dim{background:var(--fg-muted);box-shadow:none;}
-.tl-label{font-family:var(--mono);font-size:10px;color:var(--fg-muted);text-align:center;white-space:nowrap;}
-.tl-year{font-family:var(--mono);font-size:9px;color:var(--accent);text-align:center;}
-.tl-year.dim{color:var(--fg-muted);}
 
 /* FILTER BAR */
 .filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
@@ -179,30 +186,186 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 .footer-mono a:hover{text-decoration:underline;}
 
 /* ANIMATIONS */
-.fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
-.fade-in.visible{opacity:1;transform:none;}
+.js .fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.js .fade-in.visible{opacity:1;transform:none;}
 
 @media(max-width:620px){
-  .nav-links{display:none;}
   .company-header{grid-template-columns:auto 1fr;grid-template-rows:auto auto;}
   .company-dates{grid-column:1/-1;padding-top:0;}
-  .timeline{gap:0;}
-  .tl-item{padding:0 10px;}
 }
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition:none!important;}
   html{scroll-behavior:auto;}
   .fade-in{opacity:1;transform:none;}
 }
-</style>
 
-<nav class="nav">
-  <a class="nav-brand" href="#top">
-    <div class="nav-avatar">AF</div>
+/* ===== Accessibility, navigation, timeline, search (v3) ===== */
+:root{--accent-ink:#04121C;--btn-primary:var(--accent);}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]){--accent-ink:#FFFFFF;--btn-primary:#0369A1;}}
+:root[data-theme="light"]{--accent-ink:#FFFFFF;--btn-primary:#0369A1;}
+[hidden]{display:none!important;}
+body{overflow-x:clip;}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+[id]{scroll-margin-top:calc(var(--nav-h,56px) + 16px);}
+::highlight(q){background-color:rgba(250,204,21,.38);}
+html:not(.js) .js-only{display:none!important;}
+.hero{padding-bottom:36px;}
+.bullets{padding-left:0;}
+
+.skip-link{position:absolute;left:12px;top:-60px;z-index:300;background:var(--btn-primary);color:var(--accent-ink);
+  padding:8px 14px;border-radius:8px;font-weight:600;text-decoration:none;}
+.skip-link:focus{top:12px;}
+.progress{position:fixed;top:0;left:0;right:0;height:2px;z-index:110;pointer-events:none;}
+.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--accent2));transform-origin:0 50%;transform:scaleX(0);}
+
+/* nav spans the full width even though body is padded */
+.nav{margin-left:calc(-1*max(16px,env(safe-area-inset-left,0px)));margin-right:calc(-1*max(16px,env(safe-area-inset-right,0px)));}
+.nav-links{position:relative;}
+.nav-links a[aria-current="true"]{color:var(--accent);background:var(--accent-dim);}
+.theme-btn{display:inline-flex;align-items:center;gap:6px;}
+.theme-btn svg{width:13px;height:13px;display:none;flex-shrink:0;}
+.theme-btn[data-mode="system"] .i-auto,.theme-btn[data-mode="light"] .i-sun,.theme-btn[data-mode="dark"] .i-moon{display:block;}
+
+/* hero actions */
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;}
+.btn{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 15px;border-radius:10px;
+  border:1px solid var(--border2);background:var(--surface);color:var(--fg);font:500 13.5px/1 var(--sans);
+  text-decoration:none;cursor:pointer;transition:background .15s,border-color .15s,color .15s;}
+.btn:hover{border-color:var(--accent);color:var(--accent);}
+.btn svg{width:16px;height:16px;flex-shrink:0;}
+.btn-primary{background:var(--btn-primary);border-color:var(--btn-primary);color:var(--accent-ink);font-weight:600;}
+.btn-primary:hover{color:var(--accent-ink);background:color-mix(in srgb,var(--btn-primary) 85%,var(--fg));}
+.btn-small{height:32px;padding:0 12px;font-size:12.5px;}
+
+/* career timeline: every role on one shared time axis */
+.tl-section{max-width:960px;margin:0 auto;padding:48px 0;border-bottom:1px solid var(--border);}
+.lede{font-size:13.5px;color:var(--fg-muted);max-width:640px;margin:-12px 0 22px;}
+.tl-wrap{--tl-label:280px;--tl-gap:24px;--tl-pad:12px;position:relative;}
+.tl-grid{position:absolute;top:0;bottom:26px;pointer-events:none;
+  left:calc(var(--tl-pad) + var(--tl-label) + var(--tl-gap));right:var(--tl-pad);}
+.tl-grid span{position:absolute;top:0;bottom:0;border-left:1px dashed var(--border);}
+.gantt{position:relative;list-style:none;padding:0;display:flex;flex-direction:column;gap:2px;}
+.tl-link{display:grid;grid-template-columns:var(--tl-label) minmax(0,1fr);column-gap:var(--tl-gap);align-items:center;
+  padding:10px var(--tl-pad);border-radius:10px;color:inherit;text-decoration:none;transition:background .15s;}
+.tl-link:hover{background:var(--surface2);}
+.tl-meta{display:flex;flex-direction:column;min-width:0;}
+.tl-company{font-family:var(--display);font-weight:600;font-size:14px;line-height:1.3;}
+.tl-role{font-size:12.5px;color:var(--fg-muted);line-height:1.4;}
+.tl-when{font-family:var(--mono);font-size:10.5px;color:var(--fg-muted);margin-top:3px;}
+.tl-track{position:relative;height:10px;border-radius:999px;background:var(--surface2);}
+.tl-bar{position:absolute;top:0;bottom:0;min-width:8px;border-radius:999px;background:var(--fg-muted);
+  background:color-mix(in srgb,var(--accent) var(--tl-mix,100%),var(--fg-muted));transition:filter .15s;
+  -webkit-print-color-adjust:exact;print-color-adjust:exact;}
+.tl-row.is-current .tl-bar{background:linear-gradient(90deg,var(--accent),var(--accent2));
+  box-shadow:0 0 0 3px var(--accent-dim),0 0 18px var(--accent-glow);}
+.tl-link:hover .tl-bar{filter:brightness(1.15);}
+.tl-axis{position:relative;height:26px;margin-left:calc(var(--tl-pad) + var(--tl-label) + var(--tl-gap));margin-right:var(--tl-pad);}
+.tl-axis span{position:absolute;top:8px;transform:translateX(-50%);font-family:var(--mono);font-size:10px;color:var(--fg-muted);}
+
+/* skills: each row opens the projects behind it */
+.skill-bar-wrap,.skill-bar{display:block;}
+button.skill-row{width:calc(100% + 12px);margin:0 -6px 2px;padding:4px 6px;background:none;border:0;border-radius:6px;
+  font:inherit;color:inherit;text-align:left;cursor:pointer;transition:background .15s;}
+button.skill-row:hover{background:var(--surface2);}
+button.skill-row:hover .skill-name{color:var(--accent);}
+
+/* case-study search + filters */
+.work-head{max-width:960px;margin:0 auto;padding:48px 0 0;}
+.toolbar{display:flex;flex-direction:column;gap:14px;padding:16px;border:1px solid var(--border);border-radius:12px;background:var(--surface);}
+.search{position:relative;display:flex;align-items:center;}
+.search svg{position:absolute;left:13px;width:16px;height:16px;color:var(--fg-muted);pointer-events:none;}
+.search input{width:100%;height:44px;padding:0 46px 0 40px;border-radius:10px;border:1px solid var(--border2);
+  background:var(--bg);color:var(--fg);font:400 14.5px var(--sans);}
+.search input::placeholder{color:var(--fg-muted);opacity:.9;}
+.search input:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-dim);}
+.search kbd{position:absolute;right:12px;pointer-events:none;font-family:var(--mono);font-size:11px;color:var(--fg-muted);
+  border:1px solid var(--border2);border-radius:5px;padding:1px 7px;}
+.search input:focus ~ kbd,.search input:not(:placeholder-shown) ~ kbd{display:none;}
+.filters{display:flex;flex-wrap:wrap;gap:6px;align-items:center;}
+.filter-btn{display:inline-flex;align-items:center;gap:6px;}
+.filter-btn .count{font-size:10px;opacity:.7;}
+.toolbar-foot{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;}
+.result-count{font-size:12.5px;color:var(--fg-muted);}
+.result-count strong{color:var(--fg);font-weight:600;}
+.toolbar-actions{display:flex;align-items:center;flex-wrap:wrap;gap:4px;}
+.hint{font-size:12px;color:var(--fg-muted);margin-right:6px;}
+.text-btn{background:none;border:0;padding:5px 8px;border-radius:6px;cursor:pointer;color:var(--fg-muted);font:500 12.5px var(--sans);}
+.text-btn:hover{color:var(--accent);background:var(--accent-dim);}
+.empty-state{margin-top:16px;padding:32px 20px;text-align:center;color:var(--fg-muted);border:1px dashed var(--border2);border-radius:12px;}
+.empty-state p{margin-bottom:14px;}
+
+/* project cards: keyboard support, open state, clickable tags */
+.pcard.open{border-color:color-mix(in srgb,var(--accent) 40%,var(--border));box-shadow:0 12px 32px -18px rgba(0,0,0,.45);}
+.pcard-head:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:10px;}
+.pcard.open .pcard-body{animation:pbody .22s ease;}
+@keyframes pbody{from{opacity:0;transform:translateY(-4px);}}
+.ptag{cursor:pointer;transition:color .15s,border-color .15s;}
+.ptag:hover{color:var(--accent);border-color:var(--accent);}
+.card-foot{display:flex;justify-content:flex-end;margin-top:14px;}
+.link-btn{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;cursor:pointer;background:none;
+  border:1px solid var(--border);border-radius:7px;color:var(--fg-muted);font:500 12px var(--sans);transition:color .15s,border-color .15s;}
+.link-btn:hover{color:var(--accent);border-color:var(--accent);}
+.link-btn svg{width:13px;height:13px;}
+
+/* back to top */
+.to-top{position:fixed;z-index:90;right:max(20px,env(safe-area-inset-right,0px));bottom:max(20px,env(safe-area-inset-bottom,0px));
+  width:42px;height:42px;display:grid;place-items:center;border-radius:12px;border:1px solid var(--border2);
+  background:var(--surface2);color:var(--fg-muted);cursor:pointer;box-shadow:0 12px 32px -14px rgba(0,0,0,.55);
+  opacity:0;visibility:hidden;transform:translateY(8px);transition:opacity .2s,transform .2s,visibility .2s,color .15s;}
+.to-top svg{width:16px;height:16px;}
+.to-top:hover{color:var(--accent);}
+.to-top.show{opacity:1;visibility:visible;transform:none;}
+
+@media(max-width:820px){
+  .nav{flex-wrap:wrap;row-gap:0;}
+  .nav-links{order:3;flex-basis:100%;margin:0 -10px;padding-bottom:8px;
+    -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent);
+    mask-image:linear-gradient(90deg,transparent 0,#000 10px,#000 calc(100% - 28px),transparent);}
+}
+@media(max-width:680px){
+  .tl-wrap{--tl-label:0px;--tl-gap:0px;}
+  .tl-grid{display:none;}
+  .tl-link{grid-template-columns:minmax(0,1fr);row-gap:8px;}
+  .tl-axis span.minor{display:none;}
+  .hint{display:none;}
+}
+@media(max-width:420px){
+  .theme-label{display:none;}
+  .nav-name{font-size:13px;}
+}
+@media(prefers-reduced-motion:reduce){
+  .pcard.open .pcard-body{animation:none;}
+}
+
+/* print: a clean, fully expanded resume */
+@media print{
+  :root,:root[data-theme]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf3;--border:#d5dae1;--border2:#c2c8d0;
+    --fg:#111;--fg-muted:#3d4655;--fg-soft:#2b3340;--accent:#0369A1;--accent-dim:transparent;--green:#047857;--green-dim:transparent;color-scheme:light;}
+  body{font-size:10.5pt;padding:0;}
+  .nav,.progress,.skip-link,.work-head,.to-top,.hero-actions,.copy-btn,.card-foot,.pcard-toggle,.tl-grid{display:none!important;}
+  .fade-in{opacity:1!important;transform:none!important;}
+  .pcard-body{display:block!important;animation:none!important;}
+  .pcard{break-inside:avoid;box-shadow:none!important;}
+  .rbullet{padding-right:13px;}
+  .skill-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
+  a{text-decoration:none;}
+}
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="progress" aria-hidden="true"><span></span></div>
+
+<nav class="nav" aria-label="Sections">
+  <a class="nav-brand" href="#top" aria-label="Alexander Flores, back to top">
+    <span class="nav-avatar" aria-hidden="true">AF</span>
     <span class="nav-name">Alexander Flores</span>
   </a>
   <ul class="nav-links">
+    <li><a href="#timeline">Timeline</a></li>
     <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Projects</a></li>
     <li><a href="#amazon">AWS</a></li>
     <li><a href="#google-genai">Google GenAI</a></li>
     <li><a href="#google-ps">Google PS</a></li>
@@ -212,10 +375,12 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
     <li><a href="#ai-tools">AI Tools</a></li>
   </ul>
   <div class="nav-actions">
-    <button class="btn-sm" onclick="toggleTheme()">◑ Theme</button>
+    <button class="btn-sm theme-btn js-only" id="theme-btn" type="button" data-mode="system"><svg class="i-auto" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 2a6 6 0 0 1 0 12z" fill="currentColor"/></svg><svg class="i-sun" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M8 1v1.8M8 13.2V15M1 8h1.8M13.2 8H15M3.05 3.05l1.27 1.27M11.68 11.68l1.27 1.27M3.05 12.95l1.27-1.27M11.68 4.32l1.27-1.27" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg><svg class="i-moon" viewBox="0 0 16 16" aria-hidden="true"><path d="M13.5 9.6A5.8 5.8 0 0 1 6.4 2.5a5.8 5.8 0 1 0 7.1 7.1z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/></svg><span class="theme-label">Auto</span></button>
     <a class="btn-sm accent" href="https://github.com/lexfr377/portfolio" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
+
+<main id="main">
 
 <section class="hero" id="top">
   <div class="hero-eyebrow">ML Engineer · Career Portfolio</div>
@@ -227,59 +392,129 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
     to <strong>LLM inference optimization on custom silicon</strong> — currently squeezing throughput out of
     Trainium2 with FP8 quantization and tensor parallelism at AWS.
   </p>
-  <div class="timeline">
-    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Luster Products</div><div class="tl-year dim">2014</div></div>
-    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Pratt &amp; Whitney</div><div class="tl-year dim">2016</div></div>
-    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Bloomberg LP</div><div class="tl-year dim">2018</div></div>
-    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Google Cloud PS</div><div class="tl-year dim">2019</div></div>
-    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Google Cloud GenAI</div><div class="tl-year dim">2023</div></div>
-    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">AWS Annapurna</div><div class="tl-year">2025</div></div>
+  <div class="hero-actions">
+    <a class="btn btn-primary" href="#work">Explore the projects <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 3v10M4 9l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    <a class="btn" href="https://github.com/lexfr377" rel="me"><svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg> github.com/lexfr377</a>
+    <button class="btn js-only" type="button" data-print><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6V2h8v4M4 12H2.5A1.5 1.5 0 0 1 1 10.5V7.5A1.5 1.5 0 0 1 2.5 6h11A1.5 1.5 0 0 1 15 7.5v3a1.5 1.5 0 0 1-1.5 1.5H12M4 10h8v4H4z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg> Print / save as PDF</button>
   </div>
-  <div class="filter-bar">
-    <span class="filter-label">Filter</span>
-    <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
-    <button class="filter-btn" onclick="filterProjects('inference',this)">Inference</button>
-    <button class="filter-btn" onclick="filterProjects('quantization',this)">Quantization</button>
-    <button class="filter-btn" onclick="filterProjects('rag',this)">RAG</button>
-    <button class="filter-btn" onclick="filterProjects('mlops',this)">MLOps</button>
-    <button class="filter-btn" onclick="filterProjects('nlp',this)">NLP</button>
-    <button class="filter-btn" onclick="filterProjects('tpu',this)">TPU</button>
-    <button class="filter-btn" onclick="filterProjects('cpp',this)">C++</button>
-    <button class="filter-btn" onclick="filterProjects('java',this)">Java</button>
+</section>
+
+<section class="tl-section fade-in" id="timeline" aria-labelledby="timeline-title">
+  <h2 class="section-title" id="timeline-title">Career Timeline</h2>
+  <p class="lede">Six roles on one shared time axis, most recent first. Select a row to jump to its projects.</p>
+  <div class="tl-wrap">
+    <div class="tl-grid" aria-hidden="true"><span style="left:3.356%"></span><span style="left:11.409%"></span><span style="left:19.463%"></span><span style="left:27.517%"></span><span style="left:35.570%"></span><span style="left:43.624%"></span><span style="left:51.678%"></span><span style="left:59.732%"></span><span style="left:67.785%"></span><span style="left:75.839%"></span><span style="left:83.893%"></span><span style="left:91.946%"></span></div>
+    <ol class="gantt">
+      <li class="tl-row is-current" data-start="2025-03" data-end="present" style="--tl-mix:100%">
+        <a class="tl-link" href="#amazon">
+          <span class="tl-meta"><span class="tl-company">AWS Annapurna / Neuron</span><span class="tl-role">Senior SWE / ML Research Engineer</span><span class="tl-when">Mar 2025 – Present · <span class="tl-dur">1 yr 10 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:85.235%;width:14.765%"></span></span>
+        </a>
+      </li>
+      <li class="tl-row" data-start="2023-05" data-end="2025-02" style="--tl-mix:82%">
+        <a class="tl-link" href="#google-genai">
+          <span class="tl-meta"><span class="tl-company">Google Cloud · GenAI Solution Architecture</span><span class="tl-role">ML Engineer, Applied AI Engineering</span><span class="tl-when">May 2023 – Feb 2025 · <span class="tl-dur">1 yr 10 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:70.470%;width:14.765%"></span></span>
+        </a>
+      </li>
+      <li class="tl-row" data-start="2019-04" data-end="2023-04" style="--tl-mix:66%">
+        <a class="tl-link" href="#google-ps">
+          <span class="tl-meta"><span class="tl-company">Google Cloud · Professional Services</span><span class="tl-role">ML Engineer, Applied AI</span><span class="tl-when">Apr 2019 – Apr 2023 · <span class="tl-dur">4 yrs 1 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:37.584%;width:32.886%"></span></span>
+        </a>
+      </li>
+      <li class="tl-row" data-start="2018-09" data-end="2019-03" style="--tl-mix:52%">
+        <a class="tl-link" href="#bloomberg">
+          <span class="tl-meta"><span class="tl-company">Bloomberg LP</span><span class="tl-role">Senior Data Scientist</span><span class="tl-when">Sep 2018 – Mar 2019 · <span class="tl-dur">7 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:32.886%;width:4.698%"></span></span>
+        </a>
+      </li>
+      <li class="tl-row" data-start="2016-05" data-end="2018-08" style="--tl-mix:40%">
+        <a class="tl-link" href="#pratt">
+          <span class="tl-meta"><span class="tl-company">Pratt &amp; Whitney</span><span class="tl-role">Software Engineer</span><span class="tl-when">May 2016 – Aug 2018 · <span class="tl-dur">2 yrs 4 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:14.094%;width:18.792%"></span></span>
+        </a>
+      </li>
+      <li class="tl-row" data-start="2014-08" data-end="2016-04" style="--tl-mix:30%">
+        <a class="tl-link" href="#luster">
+          <span class="tl-meta"><span class="tl-company">Luster Products</span><span class="tl-role">Software Engineer</span><span class="tl-when">Aug 2014 – Apr 2016 · <span class="tl-dur">1 yr 9 mo</span></span></span>
+          <span class="tl-track"><span class="tl-bar" style="left:0.000%;width:14.094%"></span></span>
+        </a>
+      </li>
+    </ol>
+    <div class="tl-axis" aria-hidden="true"><span class="minor" style="left:3.356%">2015</span><span style="left:11.409%">2016</span><span class="minor" style="left:19.463%">2017</span><span style="left:27.517%">2018</span><span class="minor" style="left:35.570%">2019</span><span style="left:43.624%">2020</span><span class="minor" style="left:51.678%">2021</span><span style="left:59.732%">2022</span><span class="minor" style="left:67.785%">2023</span><span style="left:75.839%">2024</span><span class="minor" style="left:83.893%">2025</span><span style="left:91.946%">2026</span></div>
   </div>
 </section>
 
 <section class="skills-section fade-in" id="skills">
-  <div class="section-title">Technical Skills</div>
+  <h2 class="section-title">Technical Skills</h2>
+  <p class="lede js-only">Select a skill to see the projects that use it.</p>
   <div class="skills-grid">
     <div class="skill-group">
       <div class="skill-group-name">LLM Inference</div>
-      <div class="skill-row"><span class="skill-name">Neuron SDK / NxD</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">Tensor Parallelism</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="93%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">FP8 / INT8 Quant</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">vLLM</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85%"></div></div></div>
+      <button type="button" class="skill-row" data-q="neuron | nxd" title="Show projects that use Neuron SDK / NxD"><span class="skill-name">Neuron SDK / NxD</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="95%"></span></span></button>
+      <button type="button" class="skill-row" data-q="tensor parallel" title="Show projects that use Tensor Parallelism"><span class="skill-name">Tensor Parallelism</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="93%"></span></span></button>
+      <button type="button" class="skill-row" data-q="fp8 | int8" title="Show projects that use FP8 / INT8 Quant"><span class="skill-name">FP8 / INT8 Quant</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="90%"></span></span></button>
+      <button type="button" class="skill-row" data-q="vllm" title="Show projects that use vLLM"><span class="skill-name">vLLM</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="85%"></span></span></button>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">GenAI / LLMs</div>
-      <div class="skill-row"><span class="skill-name">Gemini / Vertex AI</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="97%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">RAG &amp; Grounding</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">LoRA / Fine-tuning</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">Eval Frameworks</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92%"></div></div></div>
+      <button type="button" class="skill-row" data-q="gemini | vertex" title="Show projects that use Gemini / Vertex AI"><span class="skill-name">Gemini / Vertex AI</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="97%"></span></span></button>
+      <button type="button" class="skill-row" data-q="rag | grounding | grounded" title="Show projects that use RAG &amp; Grounding"><span class="skill-name">RAG &amp; Grounding</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="95%"></span></span></button>
+      <button type="button" class="skill-row" data-q="lora | fine-tun" title="Show projects that use LoRA / Fine-tuning"><span class="skill-name">LoRA / Fine-tuning</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="88%"></span></span></button>
+      <button type="button" class="skill-row" data-q="eval" title="Show projects that use Eval Frameworks"><span class="skill-name">Eval Frameworks</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="92%"></span></span></button>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">ML Platforms</div>
-      <div class="skill-row"><span class="skill-name">Vertex AI Pipelines</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="94%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">TFX / Kubeflow</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">JAX / XLA</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">PyTorch</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90%"></div></div></div>
+      <button type="button" class="skill-row" data-q="vertex ai pipelines | vertex pipelines" title="Show projects that use Vertex AI Pipelines"><span class="skill-name">Vertex AI Pipelines</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="94%"></span></span></button>
+      <button type="button" class="skill-row" data-q="tfx | kubeflow | kfp" title="Show projects that use TFX / Kubeflow"><span class="skill-name">TFX / Kubeflow</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="88%"></span></span></button>
+      <button type="button" class="skill-row" data-q="jax | xla" title="Show projects that use JAX / XLA"><span class="skill-name">JAX / XLA</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="82%"></span></span></button>
+      <button type="button" class="skill-row" data-q="pytorch" title="Show projects that use PyTorch"><span class="skill-name">PyTorch</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="90%"></span></span></button>
     </div>
     <div class="skill-group">
       <div class="skill-group-name">Systems</div>
-      <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="97%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">C++11/14</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">Java / Spring Boot</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="83%"></div></div></div>
-      <div class="skill-row"><span class="skill-name">BigQuery / SQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80%"></div></div></div>
+      <button type="button" class="skill-row" data-q="python | tf.data | pandas" title="Show projects that use Python"><span class="skill-name">Python</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="97%"></span></span></button>
+      <button type="button" class="skill-row" data-q="c++" title="Show projects that use C++11/14"><span class="skill-name">C++11/14</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="85%"></span></span></button>
+      <button type="button" class="skill-row" data-q="java | spring" title="Show projects that use Java / Spring Boot"><span class="skill-name">Java / Spring Boot</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="83%"></span></span></button>
+      <button type="button" class="skill-row" data-q="bigquery | sql" title="Show projects that use BigQuery / SQL"><span class="skill-name">BigQuery / SQL</span><span class="skill-bar-wrap"><span class="skill-bar" data-w="80%"></span></span></button>
     </div>
+  </div>
+</section>
+
+<section class="work-head" id="work" aria-labelledby="work-title">
+  <h2 class="section-title" id="work-title">Projects</h2>
+  <div class="toolbar js-only" role="search">
+    <div class="search">
+      <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="4.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10.5 10.5L14 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input id="q" type="search" placeholder="Search 19 projects: quantization, RAG, JNI, TPU…" aria-label="Search projects" autocomplete="off" spellcheck="false">
+      <kbd aria-hidden="true">/</kbd>
+    </div>
+    <div class="filters" role="group" aria-label="Filter by focus area">
+      <button class="filter-btn active" type="button" data-tag="all" aria-pressed="true">All <span class="count">19</span></button>
+      <button class="filter-btn" type="button" data-tag="inference" aria-pressed="false">Inference <span class="count">3</span></button>
+      <button class="filter-btn" type="button" data-tag="quantization" aria-pressed="false">Quantization <span class="count">1</span></button>
+      <button class="filter-btn" type="button" data-tag="genai" aria-pressed="false">GenAI <span class="count">5</span></button>
+      <button class="filter-btn" type="button" data-tag="rag" aria-pressed="false">RAG <span class="count">2</span></button>
+      <button class="filter-btn" type="button" data-tag="eval" aria-pressed="false">Evaluation <span class="count">5</span></button>
+      <button class="filter-btn" type="button" data-tag="mlops" aria-pressed="false">MLOps <span class="count">6</span></button>
+      <button class="filter-btn" type="button" data-tag="nlp" aria-pressed="false">NLP <span class="count">7</span></button>
+      <button class="filter-btn" type="button" data-tag="tpu" aria-pressed="false">TPU <span class="count">1</span></button>
+      <button class="filter-btn" type="button" data-tag="cpp" aria-pressed="false">C++ <span class="count">2</span></button>
+      <button class="filter-btn" type="button" data-tag="java" aria-pressed="false">Java <span class="count">2</span></button>
+      <button class="filter-btn" type="button" data-tag="dotnet" aria-pressed="false">.NET / SQL <span class="count">2</span></button>
+    </div>
+    <div class="toolbar-foot">
+      <p class="result-count" id="result-count" aria-live="polite">All <strong>19</strong> projects</p>
+      <div class="toolbar-actions">
+        <span class="hint">Tip: select any tag on a card to find every project that shares it.</span>
+        <button class="text-btn" type="button" id="expand-all">Expand all</button>
+        <button class="text-btn" type="button" id="collapse-all">Collapse all</button>
+      </div>
+    </div>
+  </div>
+  <div class="empty-state" id="empty-state" hidden>
+    <p>No projects match those filters.</p>
+    <button class="btn btn-small" type="button" data-clear>Clear filters</button>
   </div>
 </section>
 
@@ -288,21 +523,21 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="amazon">
   <div class="company-header">
     <div class="company-badge">AWS</div>
-    <div class="company-info"><div class="company-name">Amazon — AWS Annapurna / Neuron</div><div class="company-role">Senior SWE / ML Research Engineer</div></div>
+    <div class="company-info"><h2 class="company-name">Amazon — AWS Annapurna / Neuron</h2><div class="company-role">Senior SWE / ML Research Engineer</div></div>
     <div class="company-dates">Mar 2025 – Present</div>
   </div>
   <div class="company-focus">Model compression and kernel optimization for LLM inference on Trainium2. Each % throughput gain is real cost savings at managed-inference scale.</div>
   <div class="projects-list">
 
     <div class="pcard" id="p1-1" data-tags="inference">
-      <div class="pcard-head" onclick="toggleCard('p1-1')">
+      <div class="pcard-head">
         <div>
           <div class="pcard-num">1.1</div>
           <div class="pcard-title">Onboarding Open-Weight LLMs to Trn2 with NxD Inference</div>
           <div class="pcard-blurb">Repeatable porting path for Llama 3.x, MoE, and Qwen — HuggingFace checkpoint to production in weeks, not months.</div>
           <div class="pcard-tags"><span class="ptag">inference</span><span class="ptag">tensor-parallelism</span><span class="ptag">MoE</span><span class="ptag">vLLM</span><span class="ptag">Trainium2</span></div>
         </div>
-        <div class="pcard-toggle">▾</div>
+        <div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -320,20 +555,20 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           <div class="stack-row"><span class="stag">Neuron SDK</span><span class="stag">neuronx-cc</span><span class="stag">NxD Inference</span><span class="stag">vLLM (Neuron)</span><span class="stag">PyTorch</span><span class="stag">HuggingFace Transformers</span><span class="stag">Trainium2</span></div>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-1">Ported N open-weight LLMs (dense and MoE, up to 405B) to Trainium2 using NxD Inference with tensor/expert parallelism and production-derived shape bucketing, reaching parity with GPU reference logits and cutting time-to-serve for new models from 6 weeks to 2.<button class="copy-btn" onclick="copyBullet('rb-1-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-1-1">Ported open-weight LLMs (dense and MoE, up to 405B) to Trainium2 using NxD Inference with tensor/expert parallelism and production-derived shape bucketing, reaching parity with GPU reference logits and cutting time-to-serve for new models from 6 weeks to 2.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p1-2" data-tags="inference,quantization">
-      <div class="pcard-head" onclick="toggleCard('p1-2')">
+    <div class="pcard" id="p1-2" data-tags="inference,quantization,eval">
+      <div class="pcard-head">
         <div>
           <div class="pcard-num">1.2</div>
           <div class="pcard-title">Low-Precision Inference: FP8 / INT8 Quantization</div>
           <div class="pcard-blurb">1.8× max batch, 1.6× decode throughput, &lt;1% quality regression. Halving weight bytes roughly doubles achievable batch.</div>
           <div class="pcard-tags"><span class="ptag">quantization</span><span class="ptag">FP8</span><span class="ptag">INT8</span><span class="ptag">inference</span><span class="ptag">Trainium2</span></div>
         </div>
-        <div class="pcard-toggle">▾</div>
+        <div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -347,20 +582,20 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-2">Shipped FP8 weight and KV-cache quantization for 70B-class models on Trainium2, raising max batch 1.8× and decode throughput 1.6× with &lt;1% quality regression on an internal eval suite.<button class="copy-btn" onclick="copyBullet('rb-1-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-1-2">Shipped FP8 weight and KV-cache quantization for 70B-class models on Trainium2, raising max batch 1.8× and decode throughput 1.6× with &lt;1% quality regression on an internal eval suite.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p1-3" data-tags="inference,mlops">
-      <div class="pcard-head" onclick="toggleCard('p1-3')">
+    <div class="pcard" id="p1-3" data-tags="inference,mlops,eval">
+      <div class="pcard-head">
         <div>
           <div class="pcard-num">1.3</div>
           <div class="pcard-title">Performance &amp; Accuracy Regression CI</div>
           <div class="pcard-blurb">Nightly CI with automated bisection catching compiler regressions before each Neuron SDK release.</div>
           <div class="pcard-tags"><span class="ptag">mlops</span><span class="ptag">CI/CD</span><span class="ptag">inference</span><span class="ptag">Neuron SDK</span></div>
         </div>
-        <div class="pcard-toggle">▾</div>
+        <div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -372,7 +607,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-3">Created nightly accuracy/performance CI across N models and SDK builds with automated bisection, catching a dozen compiler regressions before release.<button class="copy-btn" onclick="copyBullet('rb-1-3',this)">copy</button></div>
+          <div class="rbullet" id="rb-1-3">Created nightly accuracy/performance CI across the model matrix and SDK builds with automated bisection, catching a dozen compiler regressions before release.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -383,18 +618,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="google-genai">
   <div class="company-header">
     <div class="company-badge">GCP</div>
-    <div class="company-info"><div class="company-name">Google Cloud — GenAI Solution Architecture</div><div class="company-role">ML Engineer, Applied AI Engineering</div></div>
+    <div class="company-info"><h2 class="company-name">Google Cloud — GenAI Solution Architecture</h2><div class="company-role">ML Engineer, Applied AI Engineering</div></div>
     <div class="company-dates">May 2023 – Feb 2025</div>
   </div>
   <div class="company-focus">Taking enterprise customers from GenAI prototype to production on Vertex AI: PaLM→Gemini migration, RAG and grounding, fine-tuning, long-context pipelines, and evaluation/safety frameworks.</div>
   <div class="projects-list">
 
-    <div class="pcard" id="p2-1" data-tags="nlp,rag">
-      <div class="pcard-head" onclick="toggleCard('p2-1')">
+    <div class="pcard" id="p2-1" data-tags="genai,nlp,eval">
+      <div class="pcard-head">
         <div><div class="pcard-num">2.1</div><div class="pcard-title">PaLM → Gemini Migration Program</div>
           <div class="pcard-blurb">15 enterprise customers. SDK shim, prompt rewrites, pairwise eval harness. Zero rollbacks, 30% lower serving cost.</div>
           <div class="pcard-tags"><span class="ptag">Gemini</span><span class="ptag">Vertex AI</span><span class="ptag">evaluation</span><span class="ptag">prompt engineering</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -406,17 +641,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-1">Migrated applications from PaLM to Gemini for 15 enterprise customers using a reusable SDK shim and pairwise-evaluation harness, with zero rollback incidents and 30% lower average serving cost.<button class="copy-btn" onclick="copyBullet('rb-2-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-2-1">Migrated applications from PaLM to Gemini for 15 enterprise customers using a reusable SDK shim and pairwise-evaluation harness, with zero rollback incidents and 30% lower average serving cost.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p2-2" data-tags="rag">
-      <div class="pcard-head" onclick="toggleCard('p2-2')">
+    <div class="pcard" id="p2-2" data-tags="genai,rag,eval">
+      <div class="pcard-head">
         <div><div class="pcard-num">2.2</div><div class="pcard-title">Enterprise RAG with Vertex AI Search &amp; RAG Engine</div>
           <div class="pcard-blurb">Groundedness 70% → 92% via hybrid retrieval and reranking. Grounded chat with citations for insurance, retail, healthcare.</div>
           <div class="pcard-tags"><span class="ptag">rag</span><span class="ptag">Vertex AI Search</span><span class="ptag">Gemini</span><span class="ptag">grounding</span><span class="ptag">embeddings</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -432,17 +667,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           <div class="stack-row"><span class="stag">Vertex AI Agent Builder</span><span class="stag">Vertex AI Search</span><span class="stag">RAG Engine</span><span class="stag">Vector Search</span><span class="stag">Gemini 1.5 Pro/Flash</span><span class="stag">Cloud Run</span><span class="stag">LangChain</span></div>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-2">Built grounded RAG assistants on Vertex AI Search and Gemini for 3 enterprise customers, raising answer groundedness from 70% to 92% via hybrid retrieval, reranking and citation-gated responses.<button class="copy-btn" onclick="copyBullet('rb-2-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-2-2">Built grounded RAG assistants on Vertex AI Search and Gemini for 3 enterprise customers, raising answer groundedness from 70% to 92% via hybrid retrieval, reranking and citation-gated responses.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p2-3" data-tags="rag,nlp">
-      <div class="pcard-head" onclick="toggleCard('p2-3')">
+    <div class="pcard" id="p2-3" data-tags="genai,rag,nlp">
+      <div class="pcard-head">
         <div><div class="pcard-num">2.3</div><div class="pcard-title">Long-Context Document &amp; Video Analysis (Gemini 1.5)</div>
           <div class="pcard-blurb">1M-token context for contract review and video analysis. Per-query cost cut 4× with context caching.</div>
           <div class="pcard-tags"><span class="ptag">Gemini 1.5</span><span class="ptag">long-context</span><span class="ptag">context caching</span><span class="ptag">rag</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -453,17 +688,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-3">Built long-context analysis pipelines on Gemini 1.5 Pro with context caching for contract and video review, cutting per-query cost 4× versus uncached and replacing a brittle chunk-and-summarize flow.<button class="copy-btn" onclick="copyBullet('rb-2-3',this)">copy</button></div>
+          <div class="rbullet" id="rb-2-3">Built long-context analysis pipelines on Gemini 1.5 Pro with context caching for contract and video review, cutting per-query cost 4× versus uncached and replacing a brittle chunk-and-summarize flow.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p2-4" data-tags="nlp,mlops">
-      <div class="pcard-head" onclick="toggleCard('p2-4')">
+    <div class="pcard" id="p2-4" data-tags="genai,nlp,mlops">
+      <div class="pcard-head">
         <div><div class="pcard-num">2.4</div><div class="pcard-title">Supervised Fine-Tuning (LoRA / Adapter) on Vertex AI</div>
           <div class="pcard-blurb">F1 +8–12 points over prompt-only baseline for classification and extraction tasks.</div>
           <div class="pcard-tags"><span class="ptag">LoRA</span><span class="ptag">fine-tuning</span><span class="ptag">Vertex AI</span><span class="ptag">nlp</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -474,17 +709,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-4">Delivered LoRA/adapter-tuned models on Vertex AI for classification and extraction tasks, improving F1 by 8–12 points over the best prompt-only baseline.<button class="copy-btn" onclick="copyBullet('rb-2-4',this)">copy</button></div>
+          <div class="rbullet" id="rb-2-4">Delivered LoRA/adapter-tuned models on Vertex AI for classification and extraction tasks, improving F1 by 8–12 points over the best prompt-only baseline.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p2-5" data-tags="nlp,mlops">
-      <div class="pcard-head" onclick="toggleCard('p2-5')">
+    <div class="pcard" id="p2-5" data-tags="genai,nlp,mlops,eval">
+      <div class="pcard-head">
         <div><div class="pcard-num">2.5</div><div class="pcard-title">GenAI Evaluation &amp; Safety Framework</div>
           <div class="pcard-blurb">Reusable eval and red-team framework adopted as a pre-launch gate across 20 customer engagements.</div>
           <div class="pcard-tags"><span class="ptag">evaluation</span><span class="ptag">safety</span><span class="ptag">red-team</span><span class="ptag">Vertex Pipelines</span><span class="ptag">mlops</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">What Was Built</div>
@@ -497,7 +732,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-5">Built a reusable GenAI evaluation and red-teaming framework (Gen AI Evaluation Service + Vertex Pipelines) adopted across 20 customer engagements as a pre-launch gate.<button class="copy-btn" onclick="copyBullet('rb-2-5',this)">copy</button></div>
+          <div class="rbullet" id="rb-2-5">Built a reusable GenAI evaluation and red-teaming framework (Gen AI Evaluation Service + Vertex Pipelines) adopted across 20 customer engagements as a pre-launch gate.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -508,18 +743,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="google-ps">
   <div class="company-header">
     <div class="company-badge">GCP</div>
-    <div class="company-info"><div class="company-name">Google Cloud — Professional Services</div><div class="company-role">ML Engineer, Applied AI</div></div>
+    <div class="company-info"><h2 class="company-name">Google Cloud — Professional Services</h2><div class="company-role">ML Engineer, Applied AI</div></div>
     <div class="company-dates">Apr 2019 – Apr 2023</div>
   </div>
   <div class="company-focus">Hands-on customer delivery: MLOps on AI Platform → Vertex AI, Contact Center AI, Document AI, large-scale TPU training, and early PaLM API pilots.</div>
   <div class="projects-list">
 
     <div class="pcard" id="p3-1" data-tags="mlops">
-      <div class="pcard-head" onclick="toggleCard('p3-1')">
+      <div class="pcard-head">
         <div><div class="pcard-num">3.1</div><div class="pcard-title">AI Platform → Vertex AI MLOps Migration</div>
           <div class="pcard-blurb">40 production models. Release time weeks → 2 days. Automated skew/drift alerting added.</div>
           <div class="pcard-tags"><span class="ptag">mlops</span><span class="ptag">TFX</span><span class="ptag">Vertex AI Pipelines</span><span class="ptag">Feature Store</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -534,17 +769,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           <div class="stack-row"><span class="stag">Vertex AI Pipelines</span><span class="stag">TFX</span><span class="stag">KFP SDK</span><span class="stag">Vertex Feature Store</span><span class="stag">Model Monitoring</span><span class="stag">BigQuery</span><span class="stag">Dataflow</span><span class="stag">Cloud Build</span></div>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-1">Migrated 40 production models from AI Platform to Vertex AI Pipelines with TFX, Feature Store and Model Monitoring, cutting model release time from weeks to 2 days and adding automated skew/drift alerting.<button class="copy-btn" onclick="copyBullet('rb-3-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-3-1">Migrated 40 production models from AI Platform to Vertex AI Pipelines with TFX, Feature Store and Model Monitoring, cutting model release time from weeks to 2 days and adding automated skew/drift alerting.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p3-2" data-tags="nlp">
-      <div class="pcard-head" onclick="toggleCard('p3-2')">
+      <div class="pcard-head">
         <div><div class="pcard-num">3.2</div><div class="pcard-title">Contact Center AI: Intent Discovery &amp; Virtual Agent</div>
           <div class="pcard-blurb">35% call containment, 90% intent accuracy. Intent taxonomy mined from 1M transcripts via clustering.</div>
           <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">Dialogflow CX</span><span class="ptag">NLU</span><span class="ptag">clustering</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -555,17 +790,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-2">Built a Dialogflow CX virtual agent with an intent taxonomy mined from 1M transcripts, reaching 35% call containment and 90% intent accuracy on production traffic.<button class="copy-btn" onclick="copyBullet('rb-3-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-3-2">Built a Dialogflow CX virtual agent with an intent taxonomy mined from 1M transcripts, reaching 35% call containment and 90% intent accuracy on production traffic.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p3-3" data-tags="mlops">
-      <div class="pcard-head" onclick="toggleCard('p3-3')">
+      <div class="pcard-head">
         <div><div class="pcard-num">3.3</div><div class="pcard-title">Document AI Extraction Pipelines</div>
           <div class="pcard-blurb">2M documents/year. Straight-through processing 0% → 70% at >97% field accuracy.</div>
           <div class="pcard-tags"><span class="ptag">Document AI</span><span class="ptag">serverless</span><span class="ptag">mlops</span><span class="ptag">Cloud Workflows</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">What Was Built</div>
@@ -576,17 +811,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-3">Deployed Document AI extraction for 2M documents/year with confidence-based human review, raising straight-through processing from 0% to 70% at >97% field accuracy.<button class="copy-btn" onclick="copyBullet('rb-3-3',this)">copy</button></div>
+          <div class="rbullet" id="rb-3-3">Deployed Document AI extraction for 2M documents/year with confidence-based human review, raising straight-through processing from 0% to 70% at >97% field accuracy.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p3-4" data-tags="tpu,mlops">
-      <div class="pcard-head" onclick="toggleCard('p3-4')">
+      <div class="pcard-head">
         <div><div class="pcard-num">3.4</div><div class="pcard-title">Large-Scale TPU Training Engagements</div>
           <div class="pcard-blurb">MXU utilization 30% → 65%. Training time cut 2.5× via input-pipeline fixes, bfloat16, and GSPMD sharding.</div>
           <div class="pcard-tags"><span class="ptag">tpu</span><span class="ptag">JAX</span><span class="ptag">XLA</span><span class="ptag">GSPMD</span><span class="ptag">distributed training</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -601,7 +836,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           <div class="stack-row"><span class="stag">Cloud TPU v3/v4</span><span class="stag">TF2 TPUStrategy</span><span class="stag">JAX/Flax</span><span class="stag">XLA</span><span class="stag">GSPMD/pjit</span><span class="stag">TensorBoard profiler</span></div>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-4">Tuned TPU v3/v4 pod training for strategic customers, raising MXU utilization from 30% to 65% through input-pipeline fixes, bfloat16 and GSPMD sharding, cutting training time 2.5×.<button class="copy-btn" onclick="copyBullet('rb-3-4',this)">copy</button></div>
+          <div class="rbullet" id="rb-3-4">Tuned TPU v3/v4 pod training for strategic customers, raising MXU utilization from 30% to 65% through input-pipeline fixes, bfloat16 and GSPMD sharding, cutting training time 2.5×.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -612,18 +847,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="bloomberg">
   <div class="company-header">
     <div class="company-badge">BBG</div>
-    <div class="company-info"><div class="company-name">Bloomberg LP</div><div class="company-role">Senior Data Scientist</div></div>
+    <div class="company-info"><h2 class="company-name">Bloomberg LP</h2><div class="company-role">Senior Data Scientist</div></div>
     <div class="company-dates">Sep 2018 – Mar 2019</div>
   </div>
   <div class="company-focus">NLP for the Bloomberg Terminal: entity-targeted sentiment, NER with ticker linking (91% → 96% precision), and search query understanding.</div>
   <div class="projects-list">
 
     <div class="pcard" id="p4-1" data-tags="nlp">
-      <div class="pcard-head" onclick="toggleCard('p4-1')">
+      <div class="pcard-head">
         <div><div class="pcard-num">4.1</div><div class="pcard-title">Entity-Level News &amp; Social Sentiment Scoring</div>
           <div class="pcard-blurb">Targeted (document, ticker) pair sentiment. +6 macro-F1 over n-gram baseline. One headline, two opposing signals for two tickers.</div>
           <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">BiLSTM</span><span class="ptag">sentiment</span><span class="ptag">financial NLP</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -635,17 +870,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-4-1">Developed entity-targeted sentiment models for news and social posts (BiLSTM-attention over entity windows), improving macro-F1 6 points over the prior n-gram model on annotated financial data.<button class="copy-btn" onclick="copyBullet('rb-4-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-4-1">Developed entity-targeted sentiment models for news and social posts (BiLSTM-attention over entity windows), improving macro-F1 6 points over the prior n-gram model on annotated financial data.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p4-2" data-tags="nlp">
-      <div class="pcard-head" onclick="toggleCard('p4-2')">
+      <div class="pcard-head">
         <div><div class="pcard-num">4.2</div><div class="pcard-title">NER and Ticker Linking (Entity Disambiguation)</div>
           <div class="pcard-blurb">BiLSTM-CRF + gradient-boosted ranker. Linking precision 91% → 96% at constant recall.</div>
           <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">NER</span><span class="ptag">BiLSTM-CRF</span><span class="ptag">entity disambiguation</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -657,7 +892,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-4-2">Improved company-mention-to-ticker linking with a BiLSTM-CRF tagger and gradient-boosted candidate ranker, raising linking precision from 91% to 96% at constant recall.<button class="copy-btn" onclick="copyBullet('rb-4-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-4-2">Improved company-mention-to-ticker linking with a BiLSTM-CRF tagger and gradient-boosted candidate ranker, raising linking precision from 91% to 96% at constant recall.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -668,18 +903,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="pratt">
   <div class="company-header">
     <div class="company-badge">P&W</div>
-    <div class="company-info"><div class="company-name">Pratt &amp; Whitney</div><div class="company-role">Software Engineer</div></div>
+    <div class="company-info"><h2 class="company-name">Pratt &amp; Whitney</h2><div class="company-role">Software Engineer</div></div>
     <div class="company-dates">May 2016 – Aug 2018</div>
   </div>
   <div class="company-focus">Java and C++ for engine health monitoring (EHM) ground systems supporting the PW1000G fleet ramp-up. Binary data decoding, 20K+ files/day ingestion, REST APIs, desktop tooling.</div>
   <div class="projects-list">
 
     <div class="pcard" id="p5-1" data-tags="cpp">
-      <div class="pcard-head" onclick="toggleCard('p5-1')">
+      <div class="pcard-head">
         <div><div class="pcard-num">5.1</div><div class="pcard-title">C++ Engine Data Decoding Library</div>
           <div class="pcard-blurb">Dictionary-driven, cross-platform C++ library. New variants need only a definition file. 5× throughput over legacy scripts.</div>
           <div class="pcard-tags"><span class="ptag">cpp</span><span class="ptag">C++11/14</span><span class="ptag">bit-level decoding</span><span class="ptag">CMake</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -691,17 +926,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-1">Built a data-dictionary-driven C++ library for decoding binary engine data reports — new engine variants needed only a definition file — raising decoding throughput 5× over legacy scripts.<button class="copy-btn" onclick="copyBullet('rb-5-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-5-1">Built a data-dictionary-driven C++ library for decoding binary engine data reports — new engine variants needed only a definition file — raising decoding throughput 5× over legacy scripts.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p5-2" data-tags="java,cpp">
-      <div class="pcard-head" onclick="toggleCard('p5-2')">
+      <div class="pcard-head">
         <div><div class="pcard-num">5.2</div><div class="pcard-title">Java Ingestion Service with Native Decoder (JNI)</div>
           <div class="pcard-blurb">Spring Boot + JNI with isolated worker processes. Scaled to 20,000+ files/day during fleet ramp-up.</div>
           <div class="pcard-tags"><span class="ptag">java</span><span class="ptag">JNI</span><span class="ptag">Spring Boot</span><span class="ptag">cpp</span><span class="ptag">JMS</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -712,17 +947,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-2">Developed a Java (Spring Boot) ingestion service integrating the C++ decoder through JNI with isolated worker processes, scaling to 20,000+ files/day during the PW1000G fleet ramp-up.<button class="copy-btn" onclick="copyBullet('rb-5-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-5-2">Developed a Java (Spring Boot) ingestion service integrating the C++ decoder through JNI with isolated worker processes, scaling to 20,000+ files/day during the PW1000G fleet ramp-up.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
     <div class="pcard" id="p5-3" data-tags="java">
-      <div class="pcard-head" onclick="toggleCard('p5-3')">
+      <div class="pcard-head">
         <div><div class="pcard-num">5.3</div><div class="pcard-title">Java REST API for Fleet Engine Data</div>
           <div class="pcard-blurb">Spring Boot REST API with RBAC and audit logging. Engineer queries: ~30 min → under a second.</div>
           <div class="pcard-tags"><span class="ptag">java</span><span class="ptag">Spring Boot</span><span class="ptag">REST API</span><span class="ptag">RBAC</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">What Was Built</div>
@@ -733,7 +968,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-3">Built a Spring Boot REST API with role-based access and audit logging for engine data lookups, bringing typical engineer queries from ~30 minutes of manual work to under a second.<button class="copy-btn" onclick="copyBullet('rb-5-3',this)">copy</button></div>
+          <div class="rbullet" id="rb-5-3">Built a Spring Boot REST API with role-based access and audit logging for engine data lookups, bringing typical engineer queries from ~30 minutes of manual work to under a second.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -744,18 +979,18 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="luster">
   <div class="company-header">
     <div class="company-badge">LST</div>
-    <div class="company-info"><div class="company-name">Luster Products</div><div class="company-role">Software Engineer</div></div>
+    <div class="company-info"><h2 class="company-name">Luster Products</h2><div class="company-role">Software Engineer</div></div>
     <div class="company-dates">Aug 2014 – Apr 2016</div>
   </div>
   <div class="company-focus">Business systems for a consumer hair-care manufacturer: EDI order integration with major retailers, automated sales reporting, and warehouse shipping tools.</div>
   <div class="projects-list">
 
-    <div class="pcard" id="p6-1" data-tags="java">
-      <div class="pcard-head" onclick="toggleCard('p6-1')">
+    <div class="pcard" id="p6-1" data-tags="dotnet">
+      <div class="pcard-head">
         <div><div class="pcard-num">6.1</div><div class="pcard-title">Retailer EDI Order Integration (850/855/856/810)</div>
           <div class="pcard-blurb">Eliminated manual order entry for most retail volume and reduced compliance chargebacks.</div>
           <div class="pcard-tags"><span class="ptag">EDI</span><span class="ptag">C#/.NET</span><span class="ptag">SQL Server</span><span class="ptag">SSIS</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
@@ -767,17 +1002,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-6-1">Built an EDI integration (850/855/856/810) between major retailers and the order system, eliminating manual order entry for most retail volume and reducing compliance chargebacks.<button class="copy-btn" onclick="copyBullet('rb-6-1',this)">copy</button></div>
+          <div class="rbullet" id="rb-6-1">Built an EDI integration (850/855/856/810) between major retailers and the order system, eliminating manual order entry for most retail volume and reducing compliance chargebacks.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="pcard" id="p6-2" data-tags="java">
-      <div class="pcard-head" onclick="toggleCard('p6-2')">
+    <div class="pcard" id="p6-2" data-tags="dotnet">
+      <div class="pcard-head">
         <div><div class="pcard-num">6.2</div><div class="pcard-title">Internal Sales Reporting Portal</div>
           <div class="pcard-blurb">Automated nightly loads, dashboards by brand/customer/region. Replaced ~2 days/week of manual spreadsheet work.</div>
           <div class="pcard-tags"><span class="ptag">ASP.NET MVC</span><span class="ptag">SQL Server</span><span class="ptag">SSIS</span><span class="ptag">SSRS</span></div>
-        </div><div class="pcard-toggle">▾</div>
+        </div><div class="pcard-toggle" aria-hidden="true">▾</div>
       </div>
       <div class="pcard-body">
         <div class="detail-block"><div class="detail-lbl">What Was Built</div>
@@ -788,7 +1023,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
           </ul>
         </div>
         <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-6-2">Developed an internal sales reporting portal (ASP.NET MVC, SQL Server, SSIS/SSRS) with automated nightly data loads, replacing ~2 days/week of manual spreadsheet work.<button class="copy-btn" onclick="copyBullet('rb-6-2',this)">copy</button></div>
+          <div class="rbullet" id="rb-6-2">Developed an internal sales reporting portal (ASP.NET MVC, SQL Server, SSIS/SSRS) with automated nightly data loads, replacing ~2 days/week of manual spreadsheet work.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -799,7 +1034,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 <section class="company-section fade-in" id="ai-tools">
   <div class="company-header">
     <div class="company-badge">AI</div>
-    <div class="company-info"><div class="company-name">AI Coding Agents in Daily Work</div><div class="company-role">Claude Code · Cursor — test-driven, review-gated, profiling-verified</div></div>
+    <div class="company-info"><h2 class="company-name">AI Coding Agents in Daily Work</h2><div class="company-role">Claude Code · Cursor — test-driven, review-gated, profiling-verified</div></div>
     <div class="company-dates">2024 – Present</div>
   </div>
   <div class="company-focus">Not vibe-coding. AI tools accelerate scaffolding and analysis; correctness verified with tests and profiling, never on the agent's own claims.</div>
@@ -815,59 +1050,369 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 
 </div>
 
+</main>
+
 <footer class="footer">
   <div class="footer-mono">Alexander Flores · <a href="https://github.com/lexfr377/portfolio" target="_blank" rel="noopener">github.com/lexfr377/portfolio</a></div>
-  <div class="footer-mono">Updated 2026</div>
+  <div class="footer-mono">Updated Dec 2026</div>
 </footer>
 
+<button class="to-top js-only" id="to-top" type="button" aria-label="Back to top" title="Back to top"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 13V3M4 7l4-4 4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+
 <script>
-function toggleCard(id){document.getElementById(id).classList.toggle('open');}
+(() => {
+  'use strict';
+  const root = document.documentElement;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const behavior = reduceMotion ? 'auto' : 'smooth';
 
-function copyBullet(id,btn){
-  const el=document.getElementById(id);
-  const text=el.innerText.replace('copy','').trim();
-  navigator.clipboard.writeText(text).then(()=>{
-    btn.textContent='✓';btn.classList.add('copied');
-    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('copied');},1800);
-  }).catch(()=>{
-    const r=document.createRange();r.selectNodeContents(el);
-    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+  /* Theme: auto -> light -> dark (the saved choice is applied in <head> to avoid a flash) */
+  const themeBtn = $('#theme-btn');
+  const themeLabel = $('.theme-label', themeBtn);
+  const MODES = ['system', 'light', 'dark'];
+  const LABELS = { system: 'Auto', light: 'Light', dark: 'Dark' };
+  const mode = () => root.getAttribute('data-theme') || 'system';
+  const showMode = (m) => {
+    themeBtn.dataset.mode = m;
+    themeLabel.textContent = LABELS[m];
+    const t = 'Theme: ' + (m === 'system' ? 'match system' : m);
+    themeBtn.title = t;
+    themeBtn.setAttribute('aria-label', t + '. Click to switch.');
+  };
+  showMode(mode());
+  themeBtn.addEventListener('click', () => {
+    const next = MODES[(MODES.indexOf(mode()) + 1) % MODES.length];
+    if (next === 'system') root.removeAttribute('data-theme');
+    else root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch (e) {}
+    showMode(next);
   });
-}
 
-function filterProjects(tag,btn){
-  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
-  btn.classList.add('active');
-  document.querySelectorAll('.pcard').forEach(card=>{
-    if(tag==='all'){card.removeAttribute('data-hidden');}
-    else{
-      const tags=(card.getAttribute('data-tags')||'').split(',');
-      tags.includes(tag)?card.removeAttribute('data-hidden'):card.setAttribute('data-hidden','');
+  /* Sticky-nav height drives anchor scroll offsets */
+  const nav = $('.nav');
+  const setNavH = () => root.style.setProperty('--nav-h', nav.offsetHeight + 'px');
+  setNavH();
+  window.addEventListener('resize', setNavH);
+
+  /* Career timeline: bars positioned against today's date, so "Present" keeps growing */
+  const now = new Date();
+  const nowIdx = now.getFullYear() * 12 + now.getMonth();
+  const monthIdx = (s) => { const [y, m] = s.split('-').map(Number); return y * 12 + m - 1; };
+  const rows = $$('.tl-row');
+  const endIdx = (r) => (r.dataset.end === 'present'
+    ? Math.max(nowIdx, monthIdx(r.dataset.start)) : monthIdx(r.dataset.end)) + 1;
+  if (rows.length) {
+    const t0 = Math.min(...rows.map((r) => monthIdx(r.dataset.start)));
+    const t1 = Math.max(...rows.map(endIdx));
+    const span = t1 - t0;
+    const pct = (v) => ((v - t0) / span * 100).toFixed(3) + '%';
+    rows.forEach((r) => {
+      const s = monthIdx(r.dataset.start), n = endIdx(r) - s;
+      const bar = $('.tl-bar', r);
+      bar.style.left = pct(s);
+      bar.style.width = (n / span * 100).toFixed(3) + '%';
+      const y = Math.floor(n / 12), m = n % 12;
+      $('.tl-dur', r).textContent =
+        [y ? y + (y === 1 ? ' yr' : ' yrs') : '', m ? m + ' mo' : ''].filter(Boolean).join(' ');
+    });
+    const grid = $('.tl-grid'), axis = $('.tl-axis');
+    grid.textContent = '';
+    axis.textContent = '';
+    for (let y = Math.floor(t0 / 12) + 1; y * 12 < t1; y++) {
+      const g = document.createElement('span');
+      g.style.left = pct(y * 12);
+      grid.append(g);
+      const a = document.createElement('span');
+      a.style.left = pct(y * 12);
+      a.textContent = y;
+      if (y % 2) a.className = 'minor';
+      axis.append(a);
+    }
+  }
+
+  /* Project cards: real keyboard-operable disclosure widgets */
+  const cards = $$('.pcard');
+  const autoOpened = new Set();
+  const setOpen = (c, open) => {
+    c.classList.toggle('open', open);
+    $('.pcard-head', c).setAttribute('aria-expanded', String(open));
+  };
+  cards.forEach((c) => {
+    const head = $('.pcard-head', c), body = $('.pcard-body', c);
+    body.id = c.id + '-body';
+    head.setAttribute('role', 'button');
+    head.tabIndex = 0;
+    head.setAttribute('aria-expanded', String(c.classList.contains('open')));
+    head.setAttribute('aria-controls', body.id);
+    const clone = c.cloneNode(true);
+    $$('.copy-btn', clone).forEach((b) => b.remove());
+    c._text = clone.textContent.toLowerCase().replace(/\s+/g, ' ');
+  });
+
+  /* Search + focus-area filters. "a | b" means a OR b; words within a term are ANDed. */
+  const sections = $$('.company-section').filter((s) => $('.pcard', s));
+  const aiTools = $('#ai-tools');
+  const q = $('#q');
+  const filterBtns = $$('.filter-btn');
+  const resultCount = $('#result-count');
+  const emptyState = $('#empty-state');
+  let tag = 'all';
+
+  const setTag = (t) => {
+    tag = filterBtns.some((b) => b.dataset.tag === t) ? t : 'all';
+    filterBtns.forEach((b) => {
+      const on = b.dataset.tag === tag;
+      b.classList.toggle('active', on);
+      b.setAttribute('aria-pressed', String(on));
+    });
+  };
+  const parse = (v) => v.toLowerCase().split('|')
+    .map((alt) => alt.trim().split(/\s+/).filter(Boolean)).filter((a) => a.length);
+
+  const highlight = (words) => {
+    if (!(window.CSS && CSS.highlights && window.Highlight)) return;
+    CSS.highlights.delete('q');
+    if (!words.length) return;
+    const ranges = [];
+    cards.filter((c) => !c.hidden).forEach((c) => {
+      const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
+      let node;
+      while ((node = walker.nextNode())) {
+        if (node.parentElement.closest('.copy-btn, .card-foot')) continue;
+        const text = node.data.toLowerCase();
+        words.forEach((w) => {
+          for (let i = text.indexOf(w); i !== -1; i = text.indexOf(w, i + w.length)) {
+            const r = new Range();
+            r.setStart(node, i);
+            r.setEnd(node, i + w.length);
+            ranges.push(r);
+          }
+        });
+      }
+    });
+    CSS.highlights.set('q', new Highlight(...ranges));
+  };
+
+  const syncUrl = () => {
+    const p = new URLSearchParams();
+    if (q.value.trim()) p.set('q', q.value.trim());
+    if (tag !== 'all') p.set('tag', tag);
+    const qs = p.toString();
+    try { history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash); } catch (e) {}
+  };
+
+  const apply = () => {
+    const alts = parse(q.value);
+    let shown = 0;
+    cards.forEach((c) => {
+      const inTag = tag === 'all' || c.dataset.tags.split(',').includes(tag);
+      const hit = !alts.length || alts.some((words) => words.every((w) => c._text.includes(w)));
+      const ok = inTag && hit;
+      c.hidden = !ok;
+      if (ok) shown++;
+      if (ok && alts.length && !c.classList.contains('open')) { setOpen(c, true); autoOpened.add(c); }
+      if ((!ok || !alts.length) && autoOpened.has(c)) { setOpen(c, false); autoOpened.delete(c); }
+    });
+    sections.forEach((s) => { s.hidden = !$$('.pcard', s).some((c) => !c.hidden); });
+    const filtering = tag !== 'all' || alts.length > 0;
+    if (aiTools) aiTools.hidden = filtering;
+    resultCount.innerHTML = filtering
+      ? '<strong>' + shown + '</strong> of ' + cards.length + ' projects'
+      : 'All <strong>' + cards.length + '</strong> projects';
+    emptyState.hidden = shown !== 0;
+    highlight(alts.flat());
+    syncUrl();
+  };
+  const reset = () => { q.value = ''; setTag('all'); apply(); };
+  const searchFor = (text) => {
+    q.value = text;
+    setTag('all');
+    apply();
+    $('#work').scrollIntoView({ behavior, block: 'start' });
+  };
+
+  filterBtns.forEach((b) => b.addEventListener('click', () => { setTag(b.dataset.tag); apply(); }));
+  q.addEventListener('input', apply);
+  q.addEventListener('keydown', (e) => { if (e.key === 'Escape') { reset(); q.blur(); } });
+  $$('[data-clear]').forEach((b) => b.addEventListener('click', () => { reset(); q.focus(); }));
+  $('#expand-all').addEventListener('click', () => {
+    cards.forEach((c) => { if (!c.hidden) setOpen(c, true); });
+    autoOpened.clear();
+  });
+  $('#collapse-all').addEventListener('click', () => {
+    cards.forEach((c) => setOpen(c, false));
+    autoOpened.clear();
+  });
+
+  /* Copy a resume bullet (without the button's own label) */
+  const copyBullet = async (btn) => {
+    const rb = btn.closest('.rbullet');
+    const clone = rb.cloneNode(true);
+    $$('.copy-btn', clone).forEach((b) => b.remove());
+    const text = clone.textContent.replace(/\s+/g, ' ').trim();
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '✓';
+      btn.classList.add('copied');
+    } catch (e) {
+      const r = document.createRange();
+      r.selectNodeContents(rb);
+      const sel = window.getSelection();
+      sel.removeAllRanges();
+      sel.addRange(r);
+    }
+    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
+  };
+
+  /* One delegated click handler: tags, skills, card toggles, copy buttons */
+  document.addEventListener('click', (e) => {
+    const t = e.target;
+    const ptag = t.closest('.ptag');
+    if (ptag) { searchFor(ptag.textContent.trim()); return; }
+    const skill = t.closest('.skill-row[data-q]');
+    if (skill) { searchFor(skill.dataset.q); return; }
+    const copy = t.closest('.copy-btn');
+    if (copy) { copyBullet(copy); return; }
+    const head = t.closest('.pcard-head');
+    if (head) {
+      const c = head.closest('.pcard');
+      setOpen(c, !c.classList.contains('open'));
+      autoOpened.delete(c);
     }
   });
-}
-
-function toggleTheme(){
-  const root=document.documentElement;
-  const cur=root.getAttribute('data-theme');
-  const next=cur==='dark'?'light':(cur==='light'?null:'dark');
-  next?root.setAttribute('data-theme',next):root.removeAttribute('data-theme');
-  try{localStorage.setItem('theme',next||'system');}catch(e){}
-}
-try{const s=localStorage.getItem('theme');if(s&&s!=='system')document.documentElement.setAttribute('data-theme',s);}catch(e){}
-
-const skillObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{
-    if(e.isIntersecting){
-      e.target.querySelectorAll('.skill-bar[data-w]').forEach(bar=>{bar.style.width=bar.getAttribute('data-w');});
-      skillObs.unobserve(e.target);
-    }
+  document.addEventListener('keydown', (e) => {
+    const head = e.target.closest && e.target.closest('.pcard-head');
+    if (head && e.target === head && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); head.click(); return; }
+    if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+    const el = document.activeElement;
+    if (el && (/^(INPUT|TEXTAREA|SELECT)$/.test(el.tagName) || el.isContentEditable)) return;
+    e.preventDefault();
+    $('#work').scrollIntoView({ behavior, block: 'start' });
+    q.focus({ preventScroll: true });
+    q.select();
   });
-},{threshold:0.3});
-document.querySelectorAll('.skills-section').forEach(el=>skillObs.observe(el));
 
-const fadeObs=new IntersectionObserver(entries=>{
-  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');fadeObs.unobserve(e.target);}});
-},{threshold:0.08});
-document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
+  /* Per-card "copy link" */
+  const LINK_ICON = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6.5 9.5l3-3M7 4.5l1.2-1.2a2.6 2.6 0 0 1 3.7 3.7L10.7 8.2M9 11.5l-1.2 1.2a2.6 2.6 0 0 1-3.7-3.7L5.3 7.8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/></svg>';
+  cards.forEach((c) => {
+    const foot = document.createElement('div');
+    foot.className = 'card-foot';
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'link-btn';
+    btn.innerHTML = LINK_ICON + '<span>Copy link to this project</span>';
+    const label = $('span', btn);
+    btn.addEventListener('click', async () => {
+      const url = location.href.split('#')[0].split('?')[0] + '#' + c.id;
+      try {
+        await navigator.clipboard.writeText(url);
+        label.textContent = 'Link copied';
+      } catch (e) {
+        try { history.replaceState(null, '', '#' + c.id); } catch (e2) {}
+        label.textContent = 'Link is in the address bar';
+      }
+      setTimeout(() => { label.textContent = 'Copy link to this project'; }, 1800);
+    });
+    foot.append(btn);
+    $('.pcard-body', c).append(foot);
+  });
+
+  /* Section fade-in and skill-bar animation */
+  const reveal = (el) => {
+    el.classList.add('visible');
+    $$('.skill-bar[data-w]', el).forEach((bar) => { bar.style.width = bar.getAttribute('data-w'); });
+  };
+  if ('IntersectionObserver' in window) {
+    const fadeObs = new IntersectionObserver((entries) => {
+      entries.forEach((en) => { if (en.isIntersecting) { reveal(en.target); fadeObs.unobserve(en.target); } });
+    }, { threshold: 0.08 });
+    $$('.fade-in').forEach((el) => fadeObs.observe(el));
+  } else {
+    $$('.fade-in').forEach(reveal);
+  }
+
+  /* Initial state from the URL: ?q=…&tag=… and #p2-2 deep links */
+  const params = new URLSearchParams(location.search);
+  if (params.get('q')) q.value = params.get('q');
+  setTag(params.get('tag') || 'all');
+  apply();
+  const openFromHash = () => {
+    const id = decodeURIComponent(location.hash.slice(1));
+    const el = id && document.getElementById(id);
+    if (!el) return;
+    const sec = el.closest('.fade-in');
+    if (sec) reveal(sec);
+    if (!el.classList.contains('pcard')) return;
+    if (el.hidden) reset();
+    setOpen(el, true);
+    autoOpened.delete(el);
+    requestAnimationFrame(() => {
+      el.scrollIntoView({ block: 'start' });
+      $('.pcard-head', el).focus({ preventScroll: true });
+    });
+  };
+  window.addEventListener('hashchange', openFromHash);
+  openFromHash();
+
+  /* Scroll spy for the nav */
+  const navLinks = $$('.nav-links a');
+  const navList = $('.nav-links');
+  const linkFor = new Map(navLinks.map((a) => [a.hash.slice(1), a]));
+  if ('IntersectionObserver' in window) {
+    const spy = new IntersectionObserver((entries) => {
+      entries.forEach((en) => {
+        if (!en.isIntersecting) return;
+        navLinks.forEach((a) => a.removeAttribute('aria-current'));
+        const a = linkFor.get(en.target.id);
+        if (!a) return;
+        a.setAttribute('aria-current', 'true');
+        if (navList.scrollWidth > navList.clientWidth) {
+          navList.scrollTo({ left: a.offsetLeft - (navList.clientWidth - a.offsetWidth) / 2, behavior });
+        }
+      });
+    }, { rootMargin: '-45% 0px -50% 0px' });
+    ['top', ...linkFor.keys()].forEach((id) => { const el = document.getElementById(id); if (el) spy.observe(el); });
+  }
+
+  /* Reading progress + back to top */
+  const bar = $('.progress span');
+  const toTop = $('#to-top');
+  let ticking = false;
+  const onScroll = () => {
+    const doc = document.documentElement;
+    const max = doc.scrollHeight - doc.clientHeight;
+    bar.style.transform = 'scaleX(' + (max > 0 ? doc.scrollTop / max : 0) + ')';
+    toTop.classList.toggle('show', doc.scrollTop > 900);
+    ticking = false;
+  };
+  window.addEventListener('scroll', () => {
+    if (!ticking) { ticking = true; requestAnimationFrame(onScroll); }
+  }, { passive: true });
+  onScroll();
+  toTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior });
+    $('.nav-brand').focus({ preventScroll: true });
+  });
+
+  /* Print / save as PDF: everything visible and expanded, then restored */
+  let printState = null;
+  window.addEventListener('beforeprint', () => {
+    printState = cards.map((c) => [c, c.classList.contains('open')]);
+    cards.forEach((c) => { c.hidden = false; setOpen(c, true); });
+    sections.forEach((s) => { s.hidden = false; });
+    if (aiTools) aiTools.hidden = false;
+    $$('.fade-in').forEach(reveal);
+  });
+  window.addEventListener('afterprint', () => {
+    if (!printState) return;
+    printState.forEach(([c, open]) => setOpen(c, open));
+    printState = null;
+    apply();
+  });
+  $$('[data-print]').forEach((b) => b.addEventListener('click', () => window.print()));
+})();
 </script>
+</body>
+</html>
