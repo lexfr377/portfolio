@@ -1,584 +1,378 @@
-<title>ML Engineer Portfolio</title>
+<title>Alexander Flores — ML Engineer</title>
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="ML Engineer: LLM inference on Trainium2, GenAI on Vertex AI, MLOps, NLP. 10+ years from aerospace systems to custom silicon.">
+<meta property="og:title" content="Alexander Flores — ML Engineer Portfolio">
+<meta property="og:description" content="LLM inference optimization on AWS Trainium2 · GenAI solution architecture on Google Cloud · 10 years of production ML">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
-
 <style>
-/* Layout: single-page, sticky top nav, full-width company sections, card grid for projects */
-:root {
-  --bg: #0F1117;
-  --surface: #161B27;
-  --surface2: #1E2535;
-  --border: rgba(255,255,255,0.08);
-  --fg: #E8ECF4;
-  --fg-muted: #8892A4;
-  --accent: #22D3EE;
-  --accent-dim: rgba(34,211,238,0.12);
-  --accent-glow: rgba(34,211,238,0.25);
-  --green: #34D399;
-  --amber: #FBBF24;
-  --mono: 'JetBrains Mono', monospace;
-  --sans: 'Inter', system-ui, sans-serif;
-  --display: 'Space Grotesk', system-ui, sans-serif;
-  color-scheme: dark;
+:root{
+  --bg:#0A0E1A;--bg2:#0F1420;--surface:#141926;--surface2:#1A2130;--surface3:#1F2840;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.12);
+  --fg:#E8ECF4;--fg-muted:#7A8599;--fg-soft:#A8B3C8;
+  --accent:#38BDF8;--accent2:#818CF8;--accent-dim:rgba(56,189,248,0.1);--accent-glow:rgba(56,189,248,0.2);
+  --green:#34D399;--green-dim:rgba(52,211,153,0.1);--amber:#FBBF24;
+  --mono:'JetBrains Mono',monospace;--sans:'Inter',system-ui,sans-serif;--display:'Space Grotesk',system-ui,sans-serif;
+  color-scheme:dark;
 }
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    --bg: #F8FAFC;
-    --surface: #FFFFFF;
-    --surface2: #F1F5F9;
-    --border: rgba(0,0,0,0.08);
-    --fg: #0F1117;
-    --fg-muted: #64748B;
-    --accent: #0891B2;
-    --accent-dim: rgba(8,145,178,0.08);
-    --accent-glow: rgba(8,145,178,0.15);
-    --green: #059669;
-    --amber: #D97706;
-    color-scheme: light;
+@media(prefers-color-scheme:light){
+  :root:not([data-theme="dark"]){
+    --bg:#F0F4FF;--bg2:#E8EEF8;--surface:#FFFFFF;--surface2:#F4F7FE;--surface3:#EBF0FA;
+    --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);
+    --fg:#0D1117;--fg-muted:#64748B;--fg-soft:#475569;
+    --accent:#0284C7;--accent2:#6366F1;--accent-dim:rgba(2,132,199,0.08);--accent-glow:rgba(2,132,199,0.15);
+    --green:#059669;--green-dim:rgba(5,150,105,0.08);
+    color-scheme:light;
   }
 }
-:root[data-theme="light"] {
-  --bg: #F8FAFC; --surface: #FFFFFF; --surface2: #F1F5F9;
-  --border: rgba(0,0,0,0.08); --fg: #0F1117; --fg-muted: #64748B;
-  --accent: #0891B2; --accent-dim: rgba(8,145,178,0.08);
-  --accent-glow: rgba(8,145,178,0.15); --green: #059669; --amber: #D97706;
-  color-scheme: light;
+:root[data-theme="light"]{
+  --bg:#F0F4FF;--bg2:#E8EEF8;--surface:#FFFFFF;--surface2:#F4F7FE;--surface3:#EBF0FA;
+  --border:rgba(0,0,0,0.07);--border2:rgba(0,0,0,0.12);
+  --fg:#0D1117;--fg-muted:#64748B;--fg-soft:#475569;
+  --accent:#0284C7;--accent2:#6366F1;--accent-dim:rgba(2,132,199,0.08);--accent-glow:rgba(2,132,199,0.15);
+  --green:#059669;--green-dim:rgba(5,150,105,0.08);
+  color-scheme:light;
 }
+*,*::before,*::after{box-sizing:border-box;margin:0;}
+html{scroll-behavior:smooth;}
+body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px;line-height:1.6;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;}
 
-*, *::before, *::after { box-sizing: border-box; margin: 0; }
-html { scroll-behavior: smooth; }
-body {
-  background: var(--bg);
-  color: var(--fg);
-  font-family: var(--sans);
-  font-size: 15px;
-  line-height: 1.6;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  padding-block: 0;
-}
+/* NAV */
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:100;
+  background:rgba(10,14,26,0.92);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:54px;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0;}
+@media(prefers-color-scheme:light){:root:not([data-theme="dark"]) .nav{background:rgba(240,244,255,0.92);}}
+:root[data-theme="light"] .nav{background:rgba(240,244,255,0.92);}
+.nav-brand{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0;}
+.nav-avatar{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,var(--accent),var(--accent2));
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:500;color:#fff;}
+.nav-name{font-family:var(--display);font-weight:700;font-size:14px;color:var(--fg);letter-spacing:-.01em;}
+.nav-links{display:flex;gap:2px;list-style:none;overflow-x:auto;scrollbar-width:none;flex-shrink:1;min-width:0;}
+.nav-links::-webkit-scrollbar{display:none;}
+.nav-links a{display:block;padding:6px 10px;color:var(--fg-muted);text-decoration:none;font-size:12px;font-weight:500;
+  border-radius:6px;white-space:nowrap;transition:color .15s,background .15s;}
+.nav-links a:hover{color:var(--fg);background:var(--surface2);}
+.nav-actions{display:flex;gap:8px;align-items:center;flex-shrink:0;}
+.btn-sm{background:var(--surface2);border:1px solid var(--border2);color:var(--fg-soft);border-radius:7px;
+  padding:5px 11px;cursor:pointer;font-size:12px;font-weight:500;font-family:var(--sans);
+  transition:color .15s,background .15s;white-space:nowrap;text-decoration:none;display:inline-block;}
+.btn-sm:hover{color:var(--fg);background:var(--surface3);}
+.btn-sm.accent{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
 
-/* Nav */
-.nav {
-  position: sticky;
-  top: env(safe-area-inset-top, 0px);
-  z-index: 100;
-  background: rgba(15,17,23,0.85);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border-bottom: 1px solid var(--border);
-  padding: 0 max(16px, env(safe-area-inset-left, 0px));
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 52px;
-}
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) .nav { background: rgba(248,250,252,0.85); }
-}
-:root[data-theme="light"] .nav { background: rgba(248,250,252,0.85); }
-.nav-logo {
-  font-family: var(--display);
-  font-weight: 700;
-  font-size: 15px;
-  color: var(--accent);
-  letter-spacing: -0.01em;
-  white-space: nowrap;
-}
-.nav-links {
-  display: flex;
-  gap: 4px;
-  list-style: none;
-  overflow-x: auto;
-  scrollbar-width: none;
-  flex-shrink: 1;
-  min-width: 0;
-}
-.nav-links::-webkit-scrollbar { display: none; }
-.nav-links a {
-  display: block;
-  padding: 6px 10px;
-  color: var(--fg-muted);
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: 500;
-  letter-spacing: 0.03em;
-  border-radius: 6px;
-  white-space: nowrap;
-  transition: color 0.15s, background 0.15s;
-}
-.nav-links a:hover { color: var(--fg); background: var(--surface2); }
-.nav-right { display: flex; gap: 8px; align-items: center; flex-shrink: 0; }
-.theme-btn {
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--fg-muted);
-  border-radius: 6px;
-  padding: 5px 8px;
-  cursor: pointer;
-  font-size: 12px;
-  line-height: 1;
-  transition: color 0.15s;
-}
-.theme-btn:hover { color: var(--fg); }
+/* HERO */
+.hero{max-width:960px;margin:0 auto;padding:80px 0 56px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;color:var(--accent);
+  letter-spacing:.1em;text-transform:uppercase;margin-bottom:24px;}
+.hero-eyebrow::before{content:"";display:block;width:28px;height:1px;background:var(--accent);}
+.hero h1{font-family:var(--display);font-size:clamp(2.2rem,5.5vw,3.6rem);font-weight:700;line-height:1.08;
+  letter-spacing:-.03em;text-wrap:balance;margin-bottom:8px;}
+.hero h1 .dim{color:var(--fg-muted);font-weight:300;}
+.hero-sub{font-family:var(--display);font-size:clamp(1rem,2.5vw,1.4rem);font-weight:400;color:var(--accent);
+  letter-spacing:-.02em;margin-bottom:28px;}
+.hero-arc{font-size:14.5px;color:var(--fg-soft);line-height:1.75;max-width:620px;margin-bottom:36px;}
+.hero-arc strong{color:var(--fg);font-weight:500;}
 
-/* Hero */
-.hero {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 72px 0 56px;
-}
-.hero-eyebrow {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent);
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  margin-bottom: 20px;
-}
-.hero h1 {
-  font-family: var(--display);
-  font-size: clamp(2rem, 5vw, 3.25rem);
-  font-weight: 700;
-  line-height: 1.1;
-  letter-spacing: -0.025em;
-  text-wrap: balance;
-  margin-bottom: 20px;
-}
-.hero h1 em { font-style: normal; color: var(--accent); }
-.hero-arc {
-  font-size: 15px;
-  color: var(--fg-muted);
-  line-height: 1.7;
-  max-width: 640px;
-  margin-bottom: 32px;
-}
-.hero-arc strong { color: var(--fg); font-weight: 500; }
-.career-chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  margin-bottom: 40px;
-}
-.chip {
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 4px 10px;
-  border-radius: 20px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--fg-muted);
-  white-space: nowrap;
-}
-.chip.accent { background: var(--accent-dim); border-color: var(--accent); color: var(--accent); }
-.hero-divider {
-  height: 1px;
-  background: linear-gradient(90deg, var(--accent) 0%, transparent 70%);
-  opacity: 0.4;
-}
+/* TIMELINE */
+.timeline{display:flex;flex-wrap:wrap;gap:0;margin-bottom:40px;}
+.tl-item{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0 18px;position:relative;}
+.tl-item:first-child{padding-left:0;}
+.tl-item+.tl-item::before{content:"";position:absolute;left:0;top:4px;width:1px;height:8px;background:var(--border2);}
+.tl-dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 8px var(--accent-glow);}
+.tl-dot.dim{background:var(--fg-muted);box-shadow:none;}
+.tl-label{font-family:var(--mono);font-size:10px;color:var(--fg-muted);text-align:center;white-space:nowrap;}
+.tl-year{font-family:var(--mono);font-size:9px;color:var(--accent);text-align:center;}
+.tl-year.dim{color:var(--fg-muted);}
 
-/* Sections */
-.section {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 60px 0;
-  border-bottom: 1px solid var(--border);
-}
-.section:last-child { border-bottom: none; }
-.section-header {
-  display: flex;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 36px;
-}
-.company-dot {
-  flex-shrink: 0;
-  width: 44px;
-  height: 44px;
-  border-radius: 10px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--mono);
-  font-size: 11px;
-  font-weight: 500;
-  color: var(--accent);
-  letter-spacing: 0.05em;
-}
-.section-meta { flex: 1; min-width: 0; }
-.company-name {
-  font-family: var(--display);
-  font-size: 1.35rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 1.2;
-  margin-bottom: 4px;
-}
-.company-role {
-  font-size: 13px;
-  color: var(--fg-muted);
-  margin-bottom: 2px;
-}
-.company-dates {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--accent);
-}
-.section-focus {
-  font-size: 13.5px;
-  color: var(--fg-muted);
-  line-height: 1.65;
-  padding: 14px 16px;
-  border-left: 2px solid var(--accent);
-  background: var(--accent-dim);
-  border-radius: 0 6px 6px 0;
-  margin-bottom: 28px;
-}
+/* FILTER BAR */
+.filter-bar{display:flex;flex-wrap:wrap;gap:6px;align-items:center;
+  padding:14px 0;border-top:1px solid var(--border);border-bottom:1px solid var(--border);margin-bottom:40px;}
+.filter-label{font-family:var(--mono);font-size:10px;color:var(--fg-muted);letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;}
+.filter-btn{font-family:var(--mono);font-size:11px;padding:4px 10px;border-radius:20px;
+  background:var(--surface2);border:1px solid var(--border);color:var(--fg-muted);cursor:pointer;transition:all .15s;white-space:nowrap;}
+.filter-btn:hover{color:var(--fg);border-color:var(--border2);}
+.filter-btn.active{background:var(--accent-dim);border-color:var(--accent);color:var(--accent);}
 
-/* Project grid */
-.projects { display: flex; flex-direction: column; gap: 16px; }
-.project-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  overflow: hidden;
-}
-.project-header {
-  padding: 18px 20px 16px;
-  cursor: pointer;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  gap: 12px;
-  align-items: start;
-  user-select: none;
-}
-.project-header:hover { background: var(--surface2); }
-.project-num {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--accent);
-  letter-spacing: 0.08em;
-  margin-bottom: 6px;
-}
-.project-name {
-  font-family: var(--display);
-  font-size: 1rem;
-  font-weight: 600;
-  line-height: 1.3;
-  letter-spacing: -0.01em;
-  margin-bottom: 6px;
-}
-.project-context {
-  font-size: 13px;
-  color: var(--fg-muted);
-  line-height: 1.5;
-}
-.toggle-icon {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 12px;
-  color: var(--fg-muted);
-  transition: transform 0.2s, color 0.15s;
-  margin-top: 2px;
-}
-.project-card.open .toggle-icon { transform: rotate(180deg); color: var(--accent); }
-.project-body {
-  display: none;
-  padding: 0 20px 20px;
-  border-top: 1px solid var(--border);
-}
-.project-card.open .project-body { display: block; }
+/* SKILLS */
+.skills-section{max-width:960px;margin:0 auto;padding:48px 0;border-bottom:1px solid var(--border);}
+.section-title{font-family:var(--display);font-size:1.1rem;font-weight:700;letter-spacing:-.02em;margin-bottom:24px;
+  display:flex;align-items:center;gap:10px;}
+.section-title::before{content:"";display:block;width:3px;height:18px;background:var(--accent);border-radius:2px;}
+.skills-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px;}
+.skill-group{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.skill-group-name{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:12px;}
+.skill-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;}
+.skill-row:last-child{margin-bottom:0;}
+.skill-name{font-size:12.5px;color:var(--fg-soft);flex-shrink:0;}
+.skill-bar-wrap{flex:1;height:4px;background:var(--surface3);border-radius:2px;overflow:hidden;min-width:50px;}
+.skill-bar{height:100%;border-radius:2px;background:linear-gradient(90deg,var(--accent),var(--accent2));
+  width:0%;transition:width 1s cubic-bezier(.4,0,.2,1);}
 
-.detail-block { margin-top: 18px; }
-.detail-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 8px;
-}
-.detail-text {
-  font-size: 13.5px;
-  color: var(--fg-muted);
-  line-height: 1.65;
-}
-.detail-text p { margin-bottom: 8px; }
-.detail-text p:last-child { margin-bottom: 0; }
+/* CONTENT */
+.content{max-width:960px;margin:0 auto;}
+.company-section{padding:52px 0;border-bottom:1px solid var(--border);}
+.company-section:last-child{border-bottom:none;}
+.company-header{display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:start;margin-bottom:14px;}
+.company-badge{width:46px;height:46px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:10px;font-weight:500;
+  color:var(--accent);letter-spacing:.04em;flex-shrink:0;}
+.company-info{min-width:0;}
+.company-name{font-family:var(--display);font-size:1.2rem;font-weight:700;letter-spacing:-.02em;margin-bottom:2px;}
+.company-role{font-size:13px;color:var(--fg-muted);}
+.company-dates{font-family:var(--mono);font-size:11px;color:var(--accent);white-space:nowrap;padding-top:4px;}
+.company-focus{font-size:13.5px;color:var(--fg-soft);line-height:1.65;padding:12px 14px;
+  border-left:2px solid var(--accent);background:var(--accent-dim);border-radius:0 6px 6px 0;margin-bottom:24px;}
 
-.bullets { list-style: none; display: flex; flex-direction: column; gap: 6px; }
-.bullets li {
-  font-size: 13px;
-  color: var(--fg-muted);
-  padding-left: 16px;
-  position: relative;
-  line-height: 1.55;
-}
-.bullets li::before {
-  content: "→";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-size: 11px;
-  top: 1px;
-}
+/* PROJECT CARDS */
+.projects-list{display:flex;flex-direction:column;gap:12px;}
+.pcard{background:var(--surface);border:1px solid var(--border);border-radius:10px;overflow:hidden;transition:border-color .15s;}
+.pcard:hover{border-color:var(--border2);}
+.pcard[data-hidden]{display:none;}
+.pcard-head{padding:16px 18px;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:12px;align-items:start;user-select:none;}
+.pcard-head:hover{background:var(--surface2);}
+.pcard-num{font-family:var(--mono);font-size:10px;color:var(--accent);letter-spacing:.08em;margin-bottom:5px;}
+.pcard-title{font-family:var(--display);font-size:.95rem;font-weight:600;letter-spacing:-.01em;line-height:1.3;margin-bottom:5px;}
+.pcard-blurb{font-size:12.5px;color:var(--fg-muted);line-height:1.5;}
+.pcard-tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px;}
+.ptag{font-family:var(--mono);font-size:10px;padding:2px 7px;border-radius:4px;
+  background:var(--surface3);border:1px solid var(--border);color:var(--fg-muted);}
+.pcard-toggle{flex-shrink:0;width:22px;height:22px;border-radius:50%;background:var(--surface2);border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;font-size:11px;color:var(--fg-muted);
+  transition:transform .2s,color .15s;margin-top:2px;}
+.pcard.open .pcard-toggle{transform:rotate(180deg);color:var(--accent);}
+.pcard-body{display:none;padding:0 18px 18px;border-top:1px solid var(--border);}
+.pcard.open .pcard-body{display:block;}
+.detail-block{margin-top:16px;}
+.detail-lbl{font-family:var(--mono);font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:8px;}
+.bullets{list-style:none;display:flex;flex-direction:column;gap:7px;}
+.bullets li{font-size:13px;color:var(--fg-soft);padding-left:16px;position:relative;line-height:1.6;}
+.bullets li::before{content:"→";position:absolute;left:0;color:var(--accent);font-size:11px;top:2px;}
+.bullets li strong{color:var(--fg);font-weight:500;}
+.stack-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
+.stag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);color:var(--fg-muted);}
 
-.stack-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
-.tag {
-  font-family: var(--mono);
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 4px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  color: var(--fg-muted);
-}
+/* RESUME BULLET */
+.rbullet-wrap{margin-top:14px;}
+.rbullet-lbl{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
+.rbullet{padding:11px 50px 11px 13px;position:relative;background:var(--green-dim);
+  border:1px solid rgba(52,211,153,.2);border-left:2px solid var(--green);border-radius:0 6px 6px 0;
+  font-size:13px;line-height:1.55;color:var(--fg);}
+.copy-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--surface3);
+  border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-family:var(--mono);font-size:10px;
+  color:var(--fg-muted);cursor:pointer;transition:color .15s,background .15s;}
+.copy-btn:hover{color:var(--green);background:var(--green-dim);}
+.copy-btn.copied{color:var(--green);}
 
-.resume-bullet {
-  margin-top: 14px;
-  padding: 12px 14px;
-  background: var(--surface2);
-  border: 1px solid var(--border);
-  border-left: 2px solid var(--green);
-  border-radius: 0 6px 6px 0;
-  font-size: 13px;
-  line-height: 1.55;
-  color: var(--fg);
-}
-.resume-bullet-label {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--green);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 4px;
-}
+/* AI TOOLS */
+.ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:20px;}
+.ai-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
+.ai-title{font-family:var(--display);font-size:13px;font-weight:600;margin-bottom:7px;}
+.ai-card p{font-size:13px;color:var(--fg-muted);line-height:1.55;}
 
-/* AI tools section */
-.ai-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-  gap: 14px;
-  margin-top: 20px;
-}
-.ai-card {
-  background: var(--surface);
-  border: 1px solid var(--border);
-  border-radius: 10px;
-  padding: 18px;
-}
-.ai-card-title {
-  font-family: var(--display);
-  font-size: 13px;
-  font-weight: 600;
-  margin-bottom: 8px;
-  color: var(--fg);
-}
-.ai-card p {
-  font-size: 13px;
-  color: var(--fg-muted);
-  line-height: 1.55;
-}
+/* FOOTER */
+.footer{max-width:960px;margin:0 auto;padding:32px 0 48px;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:12px;border-top:1px solid var(--border);}
+.footer-mono{font-family:var(--mono);font-size:11px;color:var(--fg-muted);}
+.footer-mono a{color:var(--accent);text-decoration:none;}
+.footer-mono a:hover{text-decoration:underline;}
 
-/* Footer */
-.footer {
-  max-width: 900px;
-  margin: 0 auto;
-  padding: 32px 0 48px;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.footer-left {
-  font-family: var(--mono);
-  font-size: 11px;
-  color: var(--fg-muted);
-}
-.footer-left span { color: var(--accent); }
+/* ANIMATIONS */
+.fade-in{opacity:0;transform:translateY(16px);transition:opacity .5s ease,transform .5s ease;}
+.fade-in.visible{opacity:1;transform:none;}
 
-/* Responsive overrides */
-@media (max-width: 600px) {
-  .nav-links { display: none; }
-  .section-header { gap: 14px; }
-  .company-dot { width: 36px; height: 36px; font-size: 10px; }
+@media(max-width:620px){
+  .nav-links{display:none;}
+  .company-header{grid-template-columns:auto 1fr;grid-template-rows:auto auto;}
+  .company-dates{grid-column:1/-1;padding-top:0;}
+  .timeline{gap:0;}
+  .tl-item{padding:0 10px;}
 }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { transition: none !important; }
-  html { scroll-behavior: auto; }
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition:none!important;}
+  html{scroll-behavior:auto;}
+  .fade-in{opacity:1;transform:none;}
 }
 </style>
 
-<!-- Nav -->
 <nav class="nav">
-  <div class="nav-logo">lexfr377</div>
+  <a class="nav-brand" href="#top">
+    <div class="nav-avatar">AF</div>
+    <span class="nav-name">Alexander Flores</span>
+  </a>
   <ul class="nav-links">
+    <li><a href="#skills">Skills</a></li>
     <li><a href="#amazon">AWS</a></li>
     <li><a href="#google-genai">Google GenAI</a></li>
     <li><a href="#google-ps">Google PS</a></li>
     <li><a href="#bloomberg">Bloomberg</a></li>
-    <li><a href="#pratt">Pratt & Whitney</a></li>
+    <li><a href="#pratt">Pratt &amp; Whitney</a></li>
     <li><a href="#luster">Luster</a></li>
     <li><a href="#ai-tools">AI Tools</a></li>
   </ul>
-  <div class="nav-right">
-    <button class="theme-btn" onclick="toggleTheme()" aria-label="Toggle theme">◑</button>
+  <div class="nav-actions">
+    <button class="btn-sm" onclick="toggleTheme()">◑ Theme</button>
+    <a class="btn-sm accent" href="https://github.com/lexfr377/portfolio" target="_blank" rel="noopener">GitHub ↗</a>
   </div>
 </nav>
 
-<!-- Hero -->
-<section class="hero">
+<section class="hero" id="top">
   <div class="hero-eyebrow">ML Engineer · Career Portfolio</div>
-  <h1>From aerospace systems<br>to <em>LLM inference</em> at scale</h1>
+  <h1>Alexander <span class="dim">Flores</span></h1>
+  <div class="hero-sub">LLM inference · GenAI · MLOps · NLP</div>
   <p class="hero-arc">
-    <strong>Software engineering</strong> on business systems and aerospace data services →
-    <strong>financial NLP</strong> at Bloomberg →
-    <strong>enterprise ML platforms</strong> on Google Cloud →
-    <strong>GenAI solution architecture</strong> (Gemini, RAG, eval) →
-    <strong>LLM inference optimization</strong> on custom silicon (AWS Trainium).
+    10 years from <strong>aerospace binary data</strong> and <strong>financial NLP</strong>
+    through <strong>enterprise ML platforms on Google Cloud</strong> (Gemini, RAG, Vertex AI)
+    to <strong>LLM inference optimization on custom silicon</strong> — currently squeezing throughput out of
+    Trainium2 with FP8 quantization and tensor parallelism at AWS.
   </p>
-  <div class="career-chips">
-    <span class="chip accent">AWS Trainium2 / Neuron SDK</span>
-    <span class="chip">Gemini / Vertex AI</span>
-    <span class="chip">RAG &amp; Grounding</span>
-    <span class="chip">Quantization (FP8/INT8)</span>
-    <span class="chip">Tensor Parallelism</span>
-    <span class="chip">LoRA / Adapter Tuning</span>
-    <span class="chip">TFX / Kubeflow Pipelines</span>
-    <span class="chip">Dialogflow CX</span>
-    <span class="chip">Document AI</span>
-    <span class="chip">C++ · Java · Python</span>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Luster Products</div><div class="tl-year dim">2014</div></div>
+    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Pratt &amp; Whitney</div><div class="tl-year dim">2016</div></div>
+    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Bloomberg LP</div><div class="tl-year dim">2018</div></div>
+    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Google Cloud PS</div><div class="tl-year dim">2019</div></div>
+    <div class="tl-item"><div class="tl-dot dim"></div><div class="tl-label">Google Cloud GenAI</div><div class="tl-year dim">2023</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-label">AWS Annapurna</div><div class="tl-year">2025</div></div>
   </div>
-  <div class="hero-divider"></div>
+  <div class="filter-bar">
+    <span class="filter-label">Filter</span>
+    <button class="filter-btn active" onclick="filterProjects('all',this)">All</button>
+    <button class="filter-btn" onclick="filterProjects('inference',this)">Inference</button>
+    <button class="filter-btn" onclick="filterProjects('quantization',this)">Quantization</button>
+    <button class="filter-btn" onclick="filterProjects('rag',this)">RAG</button>
+    <button class="filter-btn" onclick="filterProjects('mlops',this)">MLOps</button>
+    <button class="filter-btn" onclick="filterProjects('nlp',this)">NLP</button>
+    <button class="filter-btn" onclick="filterProjects('tpu',this)">TPU</button>
+    <button class="filter-btn" onclick="filterProjects('cpp',this)">C++</button>
+    <button class="filter-btn" onclick="filterProjects('java',this)">Java</button>
+  </div>
 </section>
 
-<!-- Amazon -->
-<section class="section" id="amazon">
-  <div class="section-header">
-    <div class="company-dot">AWS</div>
-    <div class="section-meta">
-      <div class="company-name">Amazon — AWS Annapurna / Neuron</div>
-      <div class="company-role">Senior SWE / ML Research Engineer</div>
-      <div class="company-dates">Mar 2025 – Present</div>
+<section class="skills-section fade-in" id="skills">
+  <div class="section-title">Technical Skills</div>
+  <div class="skills-grid">
+    <div class="skill-group">
+      <div class="skill-group-name">LLM Inference</div>
+      <div class="skill-row"><span class="skill-name">Neuron SDK / NxD</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Tensor Parallelism</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="93%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">FP8 / INT8 Quant</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">vLLM</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">GenAI / LLMs</div>
+      <div class="skill-row"><span class="skill-name">Gemini / Vertex AI</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="97%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">RAG &amp; Grounding</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="95%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">LoRA / Fine-tuning</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Eval Frameworks</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="92%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">ML Platforms</div>
+      <div class="skill-row"><span class="skill-name">Vertex AI Pipelines</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="94%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">TFX / Kubeflow</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="88%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">JAX / XLA</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="82%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">PyTorch</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="90%"></div></div></div>
+    </div>
+    <div class="skill-group">
+      <div class="skill-group-name">Systems</div>
+      <div class="skill-row"><span class="skill-name">Python</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="97%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">C++11/14</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="85%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">Java / Spring Boot</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="83%"></div></div></div>
+      <div class="skill-row"><span class="skill-name">BigQuery / SQL</span><div class="skill-bar-wrap"><div class="skill-bar" data-w="80%"></div></div></div>
     </div>
   </div>
-  <div class="section-focus">
-    Model compression and kernel optimization for LLM inference on Trainium2: porting open-weight models, quantization (FP8/INT8), and throughput tuning. Each % gain on Trainium2 is real cost savings at managed-inference scale.
+</section>
+
+<div class="content">
+
+<section class="company-section fade-in" id="amazon">
+  <div class="company-header">
+    <div class="company-badge">AWS</div>
+    <div class="company-info"><div class="company-name">Amazon — AWS Annapurna / Neuron</div><div class="company-role">Senior SWE / ML Research Engineer</div></div>
+    <div class="company-dates">Mar 2025 – Present</div>
   </div>
+  <div class="company-focus">Model compression and kernel optimization for LLM inference on Trainium2. Each % throughput gain is real cost savings at managed-inference scale.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <!-- Project 1.1 -->
-    <div class="project-card" id="p1-1">
-      <div class="project-header" onclick="toggle('p1-1')">
+    <div class="pcard" id="p1-1" data-tags="inference">
+      <div class="pcard-head" onclick="toggleCard('p1-1')">
         <div>
-          <div class="project-num">1.1</div>
-          <div class="project-name">Onboarding Open-Weight LLMs to Trn2 with NxD Inference</div>
-          <div class="project-context">Repeatable porting path for Llama 3.x, MoE, and Qwen from HuggingFace checkpoint to production serving on Trainium2.</div>
+          <div class="pcard-num">1.1</div>
+          <div class="pcard-title">Onboarding Open-Weight LLMs to Trn2 with NxD Inference</div>
+          <div class="pcard-blurb">Repeatable porting path for Llama 3.x, MoE, and Qwen — HuggingFace checkpoint to production in weeks, not months.</div>
+          <div class="pcard-tags"><span class="ptag">inference</span><span class="ptag">tensor-parallelism</span><span class="ptag">MoE</span><span class="ptag">vLLM</span><span class="ptag">Trainium2</span></div>
         </div>
-        <div class="toggle-icon">▾</div>
+        <div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Tensor parallelism:</strong> column-parallel QKV/up-proj, row-parallel o-proj/down-proj, one all-reduce per layer. For 405B-class: TP=64 across UltraServer. MoE: expert parallelism with all-to-all token dispatch.</li>
-            <li><strong>Two-graph compilation:</strong> separate context-encoding (prefill, compute-bound) and token-generation (decode, HBM-bandwidth-bound) graphs for optimal tiling per bottleneck.</li>
-            <li><strong>Shape bucketing:</strong> static Neuron compilation requires pre-compiled bucket set (e.g. prefill 128/512/2k/8k/32k; decode batch 1/4/8/16/32). Bucket edges derived from production request-length histograms to minimize padding waste.</li>
-            <li><strong>KV cache:</strong> pre-allocated per bucket, layout chosen for contiguous HBM reads at decode; paged/block KV for vLLM continuous batching.</li>
-            <li><strong>GQA wrinkle:</strong> Llama 3 70B has 64Q/8KV heads. At TP=32, each KV head replicates across 4 ranks — higher KV-cache memory, limiting max TP degree.</li>
-            <li><strong>On-device sampling:</strong> top-k/top-p/temperature on-chip to avoid PCIe round-trips per token.</li>
-            <li><strong>Accuracy gate:</strong> teacher-forced logit comparison against GPU/CPU reference (isolates divergence at the layer, not cascaded). Tolerances set per dtype.</li>
+            <li><strong>Tensor parallelism:</strong> column-parallel QKV/up-proj, row-parallel o-proj/down-proj, one all-reduce per layer. For 405B-class: TP=64 across a 64-chip UltraServer.</li>
+            <li><strong>MoE:</strong> expert parallelism with all-to-all token dispatch; trade-off between expert-parallel (communication) and tensor-parallel experts (smaller matmuls, worse utilization).</li>
+            <li><strong>Two-graph compilation:</strong> separate context-encoding (prefill, compute-bound) and token-generation (decode, HBM-bandwidth-bound) graphs.</li>
+            <li><strong>Shape bucketing:</strong> static Neuron shapes require pre-compiled buckets (e.g. prefill 128/512/2k/8k/32k; decode batch 1/4/8/16/32). Bucket edges from production request-length histograms.</li>
+            <li><strong>GQA wrinkle:</strong> Llama 3 70B has 64Q/8KV heads. At TP=32, each KV head replicates across 4 ranks — limits max TP before KV-cache memory becomes the constraint.</li>
+            <li><strong>On-device sampling:</strong> top-k/top-p/temperature on-chip to eliminate PCIe round-trips per output token.</li>
+            <li><strong>Accuracy gate:</strong> teacher-forced logit comparison against GPU/CPU reference — isolates divergence per layer without token-cascade contamination.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Neuron SDK</span><span class="tag">neuronx-cc</span><span class="tag">NxD Inference</span>
-            <span class="tag">vLLM (Neuron)</span><span class="tag">torch-neuronx</span><span class="tag">PyTorch</span>
-            <span class="tag">HuggingFace Transformers</span><span class="tag">Trainium2</span>
-          </div>
+        <div class="detail-block"><div class="detail-lbl">Stack</div>
+          <div class="stack-row"><span class="stag">Neuron SDK</span><span class="stag">neuronx-cc</span><span class="stag">NxD Inference</span><span class="stag">vLLM (Neuron)</span><span class="stag">PyTorch</span><span class="stag">HuggingFace Transformers</span><span class="stag">Trainium2</span></div>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Ported N open-weight LLMs (dense and MoE, up to 405B) to Trainium2 using NxD Inference with tensor/expert parallelism and production-derived shape bucketing, reaching parity with GPU reference logits and cutting time-to-serve for new models from 6 weeks to 2.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-1-1">Ported N open-weight LLMs (dense and MoE, up to 405B) to Trainium2 using NxD Inference with tensor/expert parallelism and production-derived shape bucketing, reaching parity with GPU reference logits and cutting time-to-serve for new models from 6 weeks to 2.<button class="copy-btn" onclick="copyBullet('rb-1-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <!-- Project 1.2 -->
-    <div class="project-card" id="p1-2">
-      <div class="project-header" onclick="toggle('p1-2')">
+    <div class="pcard" id="p1-2" data-tags="inference,quantization">
+      <div class="pcard-head" onclick="toggleCard('p1-2')">
         <div>
-          <div class="project-num">1.2</div>
-          <div class="project-name">Low-Precision Inference: FP8 / INT8 Quantization</div>
-          <div class="project-context">Decode throughput is HBM-bandwidth-bound. Halving weight bytes roughly doubles achievable batch at the same latency budget.</div>
+          <div class="pcard-num">1.2</div>
+          <div class="pcard-title">Low-Precision Inference: FP8 / INT8 Quantization</div>
+          <div class="pcard-blurb">1.8× max batch, 1.6× decode throughput, &lt;1% quality regression. Halving weight bytes roughly doubles achievable batch.</div>
+          <div class="pcard-tags"><span class="ptag">quantization</span><span class="ptag">FP8</span><span class="ptag">INT8</span><span class="ptag">inference</span><span class="ptag">Trainium2</span></div>
         </div>
-        <div class="toggle-icon">▾</div>
+        <div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
             <li><strong>Granularity:</strong> per-channel scales for weights (per output channel), per-tensor or per-token for activations. Per-channel nearly always wins at negligible cost.</li>
-            <li><strong>Outlier handling:</strong> per-layer sensitivity sweep to keep sensitive layers in BF16 (lm_head, embedding, first/last decoder); SmoothQuant-style scale migration evaluated; calibration clipping-range search.</li>
-            <li><strong>FP8 formats:</strong> E4M3 (more mantissa, weights/activations) vs E5M2 (more range, gradients). Scale from calibration amax with margin.</li>
-            <li><strong>KV cache quantization:</strong> FP8 KV halves cache memory, raising max batch at long context. Validated on needle-in-a-haystack — KV errors accumulate with sequence length.</li>
-            <li><strong>Memory math (Llama 3 70B):</strong> 140 GB → 70 GB in FP8. KV cache drops from 320 KiB/token to 160 KiB/token, enabling 2× more sequences per chip.</li>
+            <li><strong>Outlier handling:</strong> per-layer sensitivity sweep — keep sensitive layers (lm_head, embedding, first/last decoder) in BF16; SmoothQuant-style scale migration evaluated.</li>
+            <li><strong>FP8 formats:</strong> E4M3 (more mantissa, used for weights/activations) vs E5M2 (more range, better for gradients).</li>
+            <li><strong>KV cache quantization:</strong> FP8 KV halves cache from 320 KiB/token to 160 KiB/token (Llama 3 70B BF16 baseline), doubling max concurrent sequences.</li>
+            <li><strong>Memory math:</strong> 70B weights 140 GB → 70 GB in FP8. Freed HBM enables larger batch — where most throughput gain comes from.</li>
             <li><strong>Eval gate:</strong> perplexity + task evals (MMLU, GSM8K, code pass@1) + LLM-judge pairwise vs BF16. Release bar: &lt;1% relative drop on each.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">NxD Inference quant configs</span><span class="tag">PyTorch</span>
-            <span class="tag">lm-eval-harness</span><span class="tag">Custom calibration scripts</span>
-          </div>
-        </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Shipped FP8 weight and KV-cache quantization for 70B-class models on Trainium2, raising max batch 1.8× and decode throughput 1.6× with &lt;1% quality regression on an internal eval suite.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-1-2">Shipped FP8 weight and KV-cache quantization for 70B-class models on Trainium2, raising max batch 1.8× and decode throughput 1.6× with &lt;1% quality regression on an internal eval suite.<button class="copy-btn" onclick="copyBullet('rb-1-2',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <!-- Project 1.3 -->
-    <div class="project-card" id="p1-3">
-      <div class="project-header" onclick="toggle('p1-3')">
+    <div class="pcard" id="p1-3" data-tags="inference,mlops">
+      <div class="pcard-head" onclick="toggleCard('p1-3')">
         <div>
-          <div class="project-num">1.3</div>
-          <div class="project-name">Performance &amp; Accuracy Regression CI</div>
-          <div class="project-context">Nightly CI pipeline catching compiler and library regressions across the full model matrix before each Neuron SDK release.</div>
+          <div class="pcard-num">1.3</div>
+          <div class="pcard-title">Performance &amp; Accuracy Regression CI</div>
+          <div class="pcard-blurb">Nightly CI with automated bisection catching compiler regressions before each Neuron SDK release.</div>
+          <div class="pcard-tags"><span class="ptag">mlops</span><span class="ptag">CI/CD</span><span class="ptag">inference</span><span class="ptag">Neuron SDK</span></div>
         </div>
-        <div class="toggle-icon">▾</div>
+        <div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
             <li><strong>Pipeline:</strong> new SDK nightly triggers compile matrix (model × config × instance type), reusing cached artifacts by hash of (model config, compiler version, flags).</li>
-            <li><strong>Accuracy stage:</strong> teacher-forced logit comparison — max absolute error, cosine similarity, top-1 token match — with per-dtype tolerances.</li>
+            <li><strong>Accuracy stage:</strong> teacher-forced logit comparison — max absolute error, cosine similarity, top-1 token match — with per-dtype tolerances vs. stored golden outputs.</li>
             <li><strong>Performance stage:</strong> TTFT, TPOT, throughput over 5 warm runs; regression flagged only when drop exceeds max(2%, 3σ historical) to suppress hardware noise.</li>
-            <li><strong>Automated bisection:</strong> binary search over component versions (compiler, runtime, NxD library) to identify the offending commit.</li>
-            <li><strong>Cost controls:</strong> compile caching, small models nightly, large models weekly or on-demand, shared instance pool.</li>
+            <li><strong>Automated bisection:</strong> binary search over component versions (compiler, runtime, NxD library) to identify the offending commit automatically.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Created nightly accuracy/performance CI across N models and SDK builds with automated bisection, catching a dozen compiler regressions before release.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-1-3">Created nightly accuracy/performance CI across N models and SDK builds with automated bisection, catching a dozen compiler regressions before release.<button class="copy-btn" onclick="copyBullet('rb-1-3',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -586,167 +380,124 @@ body {
   </div>
 </section>
 
-<!-- Google GenAI -->
-<section class="section" id="google-genai">
-  <div class="section-header">
-    <div class="company-dot">GCP</div>
-    <div class="section-meta">
-      <div class="company-name">Google Cloud — GenAI Solution Architecture</div>
-      <div class="company-role">ML Engineer, Applied AI Engineering</div>
-      <div class="company-dates">May 2023 – Feb 2025</div>
-    </div>
+<section class="company-section fade-in" id="google-genai">
+  <div class="company-header">
+    <div class="company-badge">GCP</div>
+    <div class="company-info"><div class="company-name">Google Cloud — GenAI Solution Architecture</div><div class="company-role">ML Engineer, Applied AI Engineering</div></div>
+    <div class="company-dates">May 2023 – Feb 2025</div>
   </div>
-  <div class="section-focus">
-    Taking enterprise customers from GenAI prototype to production on Vertex AI: PaLM→Gemini migration, RAG and grounding, fine-tuning, long context, and evaluation/safety frameworks.
-  </div>
+  <div class="company-focus">Taking enterprise customers from GenAI prototype to production on Vertex AI: PaLM→Gemini migration, RAG and grounding, fine-tuning, long-context pipelines, and evaluation/safety frameworks.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <div class="project-card" id="p2-1">
-      <div class="project-header" onclick="toggle('p2-1')">
-        <div>
-          <div class="project-num">2.1</div>
-          <div class="project-name">PaLM → Gemini Migration Program</div>
-          <div class="project-context">Migration kit for 15 enterprise customers moving production apps from text-bison/chat-bison to Gemini before PaLM deprecation.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p2-1" data-tags="nlp,rag">
+      <div class="pcard-head" onclick="toggleCard('p2-1')">
+        <div><div class="pcard-num">2.1</div><div class="pcard-title">PaLM → Gemini Migration Program</div>
+          <div class="pcard-blurb">15 enterprise customers. SDK shim, prompt rewrites, pairwise eval harness. Zero rollbacks, 30% lower serving cost.</div>
+          <div class="pcard-tags"><span class="ptag">Gemini</span><span class="ptag">Vertex AI</span><span class="ptag">evaluation</span><span class="ptag">prompt engineering</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>SDK shim:</strong> mapped PaLM request parameters to Gemini API; Gemini handles system instructions and multi-turn differently, requiring prompt rewrites.</li>
-            <li><strong>Output format migration:</strong> JSON outputs moved to controlled generation (response schema / MIME type), removing brittle regex post-parsing.</li>
+            <li><strong>SDK shim:</strong> mapped PaLM request parameters to Gemini API; Gemini handles system instructions and multi-turn differently, requiring prompt rewrites per use case.</li>
+            <li><strong>Controlled generation:</strong> JSON outputs migrated to response schema / MIME type, eliminating brittle regex post-parsing.</li>
             <li><strong>Safety mapping:</strong> Gemini harm categories and block thresholds differ from PaLM's; measured false-block rate on real customer traffic samples.</li>
-            <li><strong>Side-by-side eval:</strong> pairwise LLM-as-judge (AutoSxS) on golden prompts per use case + deterministic checks (schema validity, required fields, length).</li>
-            <li><strong>Cost projector:</strong> PaLM billed by characters, Gemini by tokens; built a cost projection tool from logged production traffic.</li>
+            <li><strong>Side-by-side eval:</strong> pairwise LLM-as-judge (AutoSxS) on golden prompts + deterministic checks (schema validity, required fields, length).</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Vertex AI SDK</span><span class="tag">Gemini API</span><span class="tag">AutoSxS</span>
-            <span class="tag">Gen AI Evaluation Service</span><span class="tag">BigQuery</span><span class="tag">Looker Studio</span>
-          </div>
-        </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Migrated applications from PaLM to Gemini for 15 enterprise customers using a reusable SDK shim and pairwise-evaluation harness, with zero rollback incidents and 30% lower average serving cost.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-2-1">Migrated applications from PaLM to Gemini for 15 enterprise customers using a reusable SDK shim and pairwise-evaluation harness, with zero rollback incidents and 30% lower average serving cost.<button class="copy-btn" onclick="copyBullet('rb-2-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p2-2">
-      <div class="project-header" onclick="toggle('p2-2')">
-        <div>
-          <div class="project-num">2.2</div>
-          <div class="project-name">Enterprise RAG with Vertex AI Search &amp; RAG Engine</div>
-          <div class="project-context">Grounded chat over internal documents with citations and low hallucination for insurance, retail, and healthcare-adjacent customers.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p2-2" data-tags="rag">
+      <div class="pcard-head" onclick="toggleCard('p2-2')">
+        <div><div class="pcard-num">2.2</div><div class="pcard-title">Enterprise RAG with Vertex AI Search &amp; RAG Engine</div>
+          <div class="pcard-blurb">Groundedness 70% → 92% via hybrid retrieval and reranking. Grounded chat with citations for insurance, retail, healthcare.</div>
+          <div class="pcard-tags"><span class="ptag">rag</span><span class="ptag">Vertex AI Search</span><span class="ptag">Gemini</span><span class="ptag">grounding</span><span class="ptag">embeddings</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Managed vs custom retrieval:</strong> Vertex AI Search for hybrid (lexical + semantic) + reranking out of the box; custom pipeline (text-embedding-004 + Vector Search) when chunking control or multi-tenant isolation needed.</li>
+            <li><strong>Hybrid retrieval:</strong> Vertex AI Search for lexical + semantic + reranking out of box; custom pipeline (text-embedding-004 + Vector Search) for chunking control or multi-tenant isolation.</li>
             <li><strong>Chunking:</strong> layout-aware (keep tables/headings with text), 300–800 tokens with overlap; section-path metadata for citations ("Policy X → Section 4.2").</li>
-            <li><strong>Retrieval quality:</strong> hybrid search + Vertex Ranking API reranker improved recall@10 most; query rewriting for multi-turn pronoun resolution before retrieval.</li>
-            <li><strong>Grounding:</strong> grounded generation with citations and support score; responses below threshold fall back to "I couldn't find this in the documents."</li>
-            <li><strong>Eval:</strong> recall@k, MRR on labeled question set; groundedness, answer relevance, faithfulness via Gen AI Evaluation Service; human-rated set for edge cases.</li>
+            <li><strong>Reranker:</strong> Vertex Ranking API improved recall@10 most; query rewriting for multi-turn pronoun resolution before retrieval.</li>
+            <li><strong>Grounding fallback:</strong> responses below support-score threshold fall back to "I couldn't find this in the documents."</li>
             <li><strong>Security:</strong> per-user ACL filtering at retrieval time, VPC Service Controls, CMEK.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Vertex AI Agent Builder</span><span class="tag">Vertex AI Search</span><span class="tag">RAG Engine</span>
-            <span class="tag">Vector Search</span><span class="tag">Document AI</span><span class="tag">Gemini 1.5 Pro/Flash</span>
-            <span class="tag">Cloud Run</span><span class="tag">LangChain</span><span class="tag">LlamaIndex</span>
-          </div>
+        <div class="detail-block"><div class="detail-lbl">Stack</div>
+          <div class="stack-row"><span class="stag">Vertex AI Agent Builder</span><span class="stag">Vertex AI Search</span><span class="stag">RAG Engine</span><span class="stag">Vector Search</span><span class="stag">Gemini 1.5 Pro/Flash</span><span class="stag">Cloud Run</span><span class="stag">LangChain</span></div>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built grounded RAG assistants on Vertex AI Search and Gemini for 3 enterprise customers, raising answer groundedness from 70% to 92% via hybrid retrieval, reranking and citation-gated responses.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-2-2">Built grounded RAG assistants on Vertex AI Search and Gemini for 3 enterprise customers, raising answer groundedness from 70% to 92% via hybrid retrieval, reranking and citation-gated responses.<button class="copy-btn" onclick="copyBullet('rb-2-2',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p2-3">
-      <div class="project-header" onclick="toggle('p2-3')">
-        <div>
-          <div class="project-num">2.3</div>
-          <div class="project-name">Long-Context Document &amp; Video Analysis (Gemini 1.5)</div>
-          <div class="project-context">Gemini 1.5's 1M-token context window enabling whole-document contract review and multi-hour video analysis without chunking.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p2-3" data-tags="rag,nlp">
+      <div class="pcard-head" onclick="toggleCard('p2-3')">
+        <div><div class="pcard-num">2.3</div><div class="pcard-title">Long-Context Document &amp; Video Analysis (Gemini 1.5)</div>
+          <div class="pcard-blurb">1M-token context for contract review and video analysis. Per-query cost cut 4× with context caching.</div>
+          <div class="pcard-tags"><span class="ptag">Gemini 1.5</span><span class="ptag">long-context</span><span class="ptag">context caching</span><span class="ptag">rag</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>When long context wins:</strong> cross-document reasoning, whole-document summarization, video/audio (chunk boundaries destroy meaning).</li>
+            <li><strong>When long-context wins:</strong> cross-document reasoning, whole-document summarization, video/audio (chunk boundaries destroy meaning).</li>
             <li><strong>When RAG wins:</strong> large/growing corpora, strict latency/cost budgets, per-user access control.</li>
-            <li><strong>Context caching:</strong> cache shared prefix (e.g. 500-page manual) once; query many times at reduced per-query cost.</li>
-            <li><strong>Quality checks:</strong> needle-in-a-haystack probes on customer documents; instructions placed after long context; quoted evidence spans for verifiability.</li>
+            <li><strong>Context caching:</strong> cache shared prefix (e.g. 500-page manual) once; query many times at reduced per-query cost — 4× cheaper than uncached for repeated queries.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built long-context analysis pipelines on Gemini 1.5 Pro with context caching for contract and video review, cutting per-query cost 4× versus uncached and replacing a brittle chunk-and-summarize flow.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-2-3">Built long-context analysis pipelines on Gemini 1.5 Pro with context caching for contract and video review, cutting per-query cost 4× versus uncached and replacing a brittle chunk-and-summarize flow.<button class="copy-btn" onclick="copyBullet('rb-2-3',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p2-4">
-      <div class="project-header" onclick="toggle('p2-4')">
-        <div>
-          <div class="project-num">2.4</div>
-          <div class="project-name">Supervised Fine-Tuning (LoRA / Adapter) on Vertex AI</div>
-          <div class="project-context">Domain classification, house-style generation, and structured extraction tasks that plateaued with prompting alone.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p2-4" data-tags="nlp,mlops">
+      <div class="pcard-head" onclick="toggleCard('p2-4')">
+        <div><div class="pcard-num">2.4</div><div class="pcard-title">Supervised Fine-Tuning (LoRA / Adapter) on Vertex AI</div>
+          <div class="pcard-blurb">F1 +8–12 points over prompt-only baseline for classification and extraction tasks.</div>
+          <div class="pcard-tags"><span class="ptag">LoRA</span><span class="ptag">fine-tuning</span><span class="ptag">Vertex AI</span><span class="ptag">nlp</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Prompt-first discipline:</strong> tuning only after a prompt baseline and eval set existed. Most "we need fine-tuning" requests were solved by better prompts or retrieval.</li>
-            <li><strong>Data pipeline:</strong> JSONL input/output pairs, few hundred to few thousand curated examples; de-duplicated, balanced across classes, held-out from different time windows to prevent leakage.</li>
+            <li><strong>Prompt-first:</strong> tuning only after a prompt baseline and eval set existed — most requests were solved by better prompts or retrieval.</li>
+            <li><strong>Data pipeline:</strong> JSONL input/output pairs; de-duplicated, balanced, held-out from different time windows to prevent leakage.</li>
             <li><strong>Why LoRA:</strong> trains small low-rank matrices, cheap to run, many adapters share one base model, catastrophic forgetting reduced.</li>
-            <li><strong>Hyperparameters:</strong> epochs and learning-rate multiplier mattered most; watched eval loss and task metrics for overfitting, not training loss.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Delivered LoRA/adapter-tuned models on Vertex AI for classification and extraction tasks, improving F1 by 8–12 points over the best prompt-only baseline.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-2-4">Delivered LoRA/adapter-tuned models on Vertex AI for classification and extraction tasks, improving F1 by 8–12 points over the best prompt-only baseline.<button class="copy-btn" onclick="copyBullet('rb-2-4',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p2-5">
-      <div class="project-header" onclick="toggle('p2-5')">
-        <div>
-          <div class="project-num">2.5</div>
-          <div class="project-name">GenAI Evaluation &amp; Safety Framework</div>
-          <div class="project-context">Reusable evaluation framework adopted as a pre-launch gate across 20 customer engagements.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p2-5" data-tags="nlp,mlops">
+      <div class="pcard-head" onclick="toggleCard('p2-5')">
+        <div><div class="pcard-num">2.5</div><div class="pcard-title">GenAI Evaluation &amp; Safety Framework</div>
+          <div class="pcard-blurb">Reusable eval and red-team framework adopted as a pre-launch gate across 20 customer engagements.</div>
+          <div class="pcard-tags"><span class="ptag">evaluation</span><span class="ptag">safety</span><span class="ptag">red-team</span><span class="ptag">Vertex Pipelines</span><span class="ptag">mlops</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">What Was Built</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">What Was Built</div>
           <ul class="bullets">
             <li>Golden datasets per use case; computation-based metrics (exact match, ROUGE, schema validity).</li>
             <li>Model-based metrics (coherence, fluency, groundedness, safety) via Gen AI Evaluation Service.</li>
-            <li>Pairwise comparisons for model upgrades (AutoSxS).</li>
+            <li>Pairwise comparisons (AutoSxS) for model upgrade decisions.</li>
             <li>Red-team prompt set: prompt injection, jailbreaks, PII leakage, harmful content.</li>
-            <li>Pipeline gate before any model, prompt or retrieval change shipped.</li>
+            <li>Vertex Pipelines gate blocking any model, prompt or retrieval change without passing the suite.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built a reusable GenAI evaluation and red-teaming framework (Gen AI Evaluation Service + Vertex Pipelines) adopted across 20 customer engagements as a pre-launch gate.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-2-5">Built a reusable GenAI evaluation and red-teaming framework (Gen AI Evaluation Service + Vertex Pipelines) adopted across 20 customer engagements as a pre-launch gate.<button class="copy-btn" onclick="copyBullet('rb-2-5',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -754,139 +505,103 @@ body {
   </div>
 </section>
 
-<!-- Google PS -->
-<section class="section" id="google-ps">
-  <div class="section-header">
-    <div class="company-dot">GCP</div>
-    <div class="section-meta">
-      <div class="company-name">Google Cloud — Professional Services</div>
-      <div class="company-role">ML Engineer, Applied AI</div>
-      <div class="company-dates">Apr 2019 – Apr 2023</div>
-    </div>
+<section class="company-section fade-in" id="google-ps">
+  <div class="company-header">
+    <div class="company-badge">GCP</div>
+    <div class="company-info"><div class="company-name">Google Cloud — Professional Services</div><div class="company-role">ML Engineer, Applied AI</div></div>
+    <div class="company-dates">Apr 2019 – Apr 2023</div>
   </div>
-  <div class="section-focus">
-    Hands-on customer delivery: MLOps on AI Platform → Vertex AI, Contact Center AI, Document AI, large-scale TPU training, and early PaLM API pilots.
-  </div>
+  <div class="company-focus">Hands-on customer delivery: MLOps on AI Platform → Vertex AI, Contact Center AI, Document AI, large-scale TPU training, and early PaLM API pilots.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <div class="project-card" id="p3-1">
-      <div class="project-header" onclick="toggle('p3-1')">
-        <div>
-          <div class="project-num">3.1</div>
-          <div class="project-name">AI Platform → Vertex AI MLOps Migration</div>
-          <div class="project-context">Standardized MLOps platform for a large retail/financial customer running dozens of models on ad-hoc notebooks and cron jobs.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p3-1" data-tags="mlops">
+      <div class="pcard-head" onclick="toggleCard('p3-1')">
+        <div><div class="pcard-num">3.1</div><div class="pcard-title">AI Platform → Vertex AI MLOps Migration</div>
+          <div class="pcard-blurb">40 production models. Release time weeks → 2 days. Automated skew/drift alerting added.</div>
+          <div class="pcard-tags"><span class="ptag">mlops</span><span class="ptag">TFX</span><span class="ptag">Vertex AI Pipelines</span><span class="ptag">Feature Store</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>TFX pipeline:</strong> ExampleGen → StatisticsGen/SchemaGen → ExampleValidator → Transform → Trainer → Evaluator → Pusher. TFMA Evaluator blocks push if candidate doesn't beat current model on sliced metrics.</li>
-            <li><strong>Training/serving skew prevention:</strong> TF Transform bakes preprocessing into the serving model — same feature code runs in both.</li>
-            <li><strong>Feature Store:</strong> offline (BigQuery-backed, point-in-time-correct training data), online (low-latency serving). Point-in-time joins prevent label leakage.</li>
-            <li><strong>Model Monitoring:</strong> skew (training vs serving) and drift (serving over time) per feature; L-infinity for categorical, Jensen-Shannon for numeric; alert thresholds and retraining triggers.</li>
-            <li><strong>CI/CD:</strong> Cloud Build triggers compile and run pipelines on merge; templates parametrized per model so teams onboard by config.</li>
+            <li><strong>TFX pipeline:</strong> ExampleGen → StatisticsGen → ExampleValidator → Transform → Trainer → Evaluator → Pusher. TFMA Evaluator blocks push if candidate doesn't beat current model on sliced metrics.</li>
+            <li><strong>Skew prevention:</strong> TF Transform bakes preprocessing into the serving model — same feature code runs in training and serving.</li>
+            <li><strong>Feature Store:</strong> offline (BigQuery-backed, point-in-time-correct), online (low-latency serving). Point-in-time joins prevent label leakage.</li>
+            <li><strong>Model Monitoring:</strong> skew/drift per feature; L-infinity for categorical, Jensen-Shannon for numeric; alert thresholds and retraining triggers.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Vertex AI Pipelines</span><span class="tag">TFX</span><span class="tag">KFP SDK</span>
-            <span class="tag">Vertex Feature Store</span><span class="tag">Model Monitoring</span>
-            <span class="tag">BigQuery</span><span class="tag">Dataflow</span><span class="tag">Cloud Build</span><span class="tag">Terraform</span>
-          </div>
+        <div class="detail-block"><div class="detail-lbl">Stack</div>
+          <div class="stack-row"><span class="stag">Vertex AI Pipelines</span><span class="stag">TFX</span><span class="stag">KFP SDK</span><span class="stag">Vertex Feature Store</span><span class="stag">Model Monitoring</span><span class="stag">BigQuery</span><span class="stag">Dataflow</span><span class="stag">Cloud Build</span></div>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Migrated 40 production models from AI Platform to Vertex AI Pipelines with TFX, Feature Store and Model Monitoring, cutting model release time from weeks to 2 days and adding automated skew/drift alerting.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-3-1">Migrated 40 production models from AI Platform to Vertex AI Pipelines with TFX, Feature Store and Model Monitoring, cutting model release time from weeks to 2 days and adding automated skew/drift alerting.<button class="copy-btn" onclick="copyBullet('rb-3-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p3-2">
-      <div class="project-header" onclick="toggle('p3-2')">
-        <div>
-          <div class="project-num">3.2</div>
-          <div class="project-name">Contact Center AI: Intent Discovery &amp; Virtual Agent</div>
-          <div class="project-context">Telecom/utility call center handling millions of calls/month. Goal: call deflection and agent assist via NLU-powered virtual agent.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p3-2" data-tags="nlp">
+      <div class="pcard-head" onclick="toggleCard('p3-2')">
+        <div><div class="pcard-num">3.2</div><div class="pcard-title">Contact Center AI: Intent Discovery &amp; Virtual Agent</div>
+          <div class="pcard-blurb">35% call containment, 90% intent accuracy. Intent taxonomy mined from 1M transcripts via clustering.</div>
+          <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">Dialogflow CX</span><span class="ptag">NLU</span><span class="ptag">clustering</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Intent discovery:</strong> STT transcripts → sentence embeddings → HDBSCAN/k-means clustering → human labeling → taxonomy of 100 intents. Long tail routed to fallback.</li>
-            <li><strong>NLU quality:</strong> training phrases per intent, confusion-matrix review of overlapping intents, regression test suites on real utterances run on every agent change.</li>
-            <li><strong>Dialogflow CX flows:</strong> state machine with pages/flows, webhooks into billing/outage APIs, escalation with context handoff to live agent.</li>
-            <li><strong>Metrics:</strong> containment rate, intent accuracy, average handle time, CSAT.</li>
+            <li><strong>Intent discovery:</strong> STT transcripts → sentence embeddings → HDBSCAN/k-means clustering → human labeling → taxonomy of 100 intents.</li>
+            <li><strong>NLU quality:</strong> training phrases per intent, confusion-matrix review, regression test suites on real utterances run on every agent change.</li>
+            <li><strong>CX flows:</strong> state machine with pages/flows, webhooks into billing/outage APIs, escalation with context handoff to live agent.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built a Dialogflow CX virtual agent with an intent taxonomy mined from 1M transcripts, reaching 35% call containment and 90% intent accuracy on production traffic.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-3-2">Built a Dialogflow CX virtual agent with an intent taxonomy mined from 1M transcripts, reaching 35% call containment and 90% intent accuracy on production traffic.<button class="copy-btn" onclick="copyBullet('rb-3-2',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p3-3">
-      <div class="project-header" onclick="toggle('p3-3')">
-        <div>
-          <div class="project-num">3.3</div>
-          <div class="project-name">Document AI Extraction Pipelines</div>
-          <div class="project-context">Serverless pipeline for invoices, lending documents, and claims forms — 2M documents/year at 97%+ field accuracy.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p3-3" data-tags="mlops">
+      <div class="pcard-head" onclick="toggleCard('p3-3')">
+        <div><div class="pcard-num">3.3</div><div class="pcard-title">Document AI Extraction Pipelines</div>
+          <div class="pcard-blurb">2M documents/year. Straight-through processing 0% → 70% at >97% field accuracy.</div>
+          <div class="pcard-tags"><span class="ptag">Document AI</span><span class="ptag">serverless</span><span class="ptag">mlops</span><span class="ptag">Cloud Workflows</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">What Was Built</div>
           <ul class="bullets">
-            <li>GCS upload → Cloud Functions/Workflows → Document AI processor (Form Parser / specialized invoice/lending) → validation rules → human-in-the-loop for low-confidence fields → BigQuery.</li>
-            <li>Per-field confidence thresholds tuned against review cost; normalization (dates, currency, vendor fuzzy matching against master list); uptraining processors on customer documents.</li>
-            <li>Measured field-level precision/recall and straight-through-processing rate.</li>
+            <li>GCS upload → Cloud Functions/Workflows → Document AI processor → validation → human-in-the-loop for low-confidence fields → BigQuery.</li>
+            <li>Per-field confidence thresholds tuned against review cost; normalization (dates, currency, vendor fuzzy matching).</li>
+            <li>Uptraining processors on customer documents; measuring field-level precision/recall and straight-through-processing rate.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Deployed Document AI extraction for 2M documents/year with confidence-based human review, raising straight-through processing from 0% to 70% at &gt;97% field accuracy.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-3-3">Deployed Document AI extraction for 2M documents/year with confidence-based human review, raising straight-through processing from 0% to 70% at >97% field accuracy.<button class="copy-btn" onclick="copyBullet('rb-3-3',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p3-4">
-      <div class="project-header" onclick="toggle('p3-4')">
-        <div>
-          <div class="project-num">3.4</div>
-          <div class="project-name">Large-Scale TPU Training Engagements</div>
-          <div class="project-context">Strategic customers training large recommendation, vision, and language models needed help reaching good TPU utilization (starting at 30%).</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p3-4" data-tags="tpu,mlops">
+      <div class="pcard-head" onclick="toggleCard('p3-4')">
+        <div><div class="pcard-num">3.4</div><div class="pcard-title">Large-Scale TPU Training Engagements</div>
+          <div class="pcard-blurb">MXU utilization 30% → 65%. Training time cut 2.5× via input-pipeline fixes, bfloat16, and GSPMD sharding.</div>
+          <div class="pcard-tags"><span class="ptag">tpu</span><span class="ptag">JAX</span><span class="ptag">XLA</span><span class="ptag">GSPMD</span><span class="ptag">distributed training</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Input pipeline first:</strong> most "slow TPU" problems were input-bound. Fixes: TFRecords sharded across many files, tf.data interleave/parallel map/prefetch, preprocessing moved offline to Dataflow.</li>
-            <li><strong>XLA-friendly code:</strong> static shapes, batch and hidden dims padded to multiples of 128 (MXU is 128×128 systolic array), no host round-trips inside training step.</li>
-            <li><strong>Precision:</strong> bfloat16 compute with FP32 master weights. BF16 keeps FP32 exponent range — no loss scaling needed unlike FP16.</li>
-            <li><strong>Scale:</strong> data parallelism on TPU v3 pods; JAX pjit/GSPMD for model sharding on v4 pods when model doesn't fit per core.</li>
-            <li><strong>Profiling:</strong> TensorBoard/Cloud TPU profiler for step time breakdown, infeed stalls, and MXU utilization vs. theoretical FLOPs.</li>
+            <li><strong>Input pipeline first:</strong> Cloud TPU profiler showing TPU idle waiting for infeed was the diagnostic. Fixes: TFRecord sharding, tf.data parallel map/prefetch, preprocessing moved to Dataflow.</li>
+            <li><strong>XLA-friendly:</strong> static shapes, batch and hidden dims padded to multiples of 128 (MXU is 128×128 systolic array), no host round-trips inside training step.</li>
+            <li><strong>bfloat16:</strong> keeps FP32 exponent range — no loss scaling needed unlike FP16. Weights/optimizer state stay FP32.</li>
+            <li><strong>GSPMD/pjit:</strong> model sharding on TPU v4 pods; data parallelism on v3 pods.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Cloud TPU v3/v4</span><span class="tag">TensorFlow 2 (TPUStrategy)</span>
-            <span class="tag">JAX/Flax</span><span class="tag">XLA</span><span class="tag">GSPMD/pjit</span>
-            <span class="tag">TensorBoard profiler</span><span class="tag">GCS</span>
-          </div>
+        <div class="detail-block"><div class="detail-lbl">Stack</div>
+          <div class="stack-row"><span class="stag">Cloud TPU v3/v4</span><span class="stag">TF2 TPUStrategy</span><span class="stag">JAX/Flax</span><span class="stag">XLA</span><span class="stag">GSPMD/pjit</span><span class="stag">TensorBoard profiler</span></div>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Tuned TPU v3/v4 pod training for strategic customers, raising MXU utilization from 30% to 65% through input-pipeline fixes, bfloat16 and GSPMD sharding, cutting training time 2.5×.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-3-4">Tuned TPU v3/v4 pod training for strategic customers, raising MXU utilization from 30% to 65% through input-pipeline fixes, bfloat16 and GSPMD sharding, cutting training time 2.5×.<button class="copy-btn" onclick="copyBullet('rb-3-4',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -894,71 +609,55 @@ body {
   </div>
 </section>
 
-<!-- Bloomberg -->
-<section class="section" id="bloomberg">
-  <div class="section-header">
-    <div class="company-dot">BBG</div>
-    <div class="section-meta">
-      <div class="company-name">Bloomberg LP</div>
-      <div class="company-role">Senior Data Scientist</div>
-      <div class="company-dates">Sep 2018 – Mar 2019</div>
-    </div>
+<section class="company-section fade-in" id="bloomberg">
+  <div class="company-header">
+    <div class="company-badge">BBG</div>
+    <div class="company-info"><div class="company-name">Bloomberg LP</div><div class="company-role">Senior Data Scientist</div></div>
+    <div class="company-dates">Sep 2018 – Mar 2019</div>
   </div>
-  <div class="section-focus">
-    NLP for the Bloomberg Terminal: entity-targeted news/social sentiment, named-entity recognition with ticker linking, and search query understanding.
-  </div>
+  <div class="company-focus">NLP for the Bloomberg Terminal: entity-targeted sentiment, NER with ticker linking (91% → 96% precision), and search query understanding.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <div class="project-card" id="p4-1">
-      <div class="project-header" onclick="toggle('p4-1')">
-        <div>
-          <div class="project-num">4.1</div>
-          <div class="project-name">Entity-Level News &amp; Social Sentiment Scoring</div>
-          <div class="project-context">One headline can be good for one ticker and bad for another — targeted sentiment per (document, ticker) pair, not overall tone.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p4-1" data-tags="nlp">
+      <div class="pcard-head" onclick="toggleCard('p4-1')">
+        <div><div class="pcard-num">4.1</div><div class="pcard-title">Entity-Level News &amp; Social Sentiment Scoring</div>
+          <div class="pcard-blurb">Targeted (document, ticker) pair sentiment. +6 macro-F1 over n-gram baseline. One headline, two opposing signals for two tickers.</div>
+          <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">BiLSTM</span><span class="ptag">sentiment</span><span class="ptag">financial NLP</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
             <li><strong>Targeted sentiment:</strong> features from sentences mentioning the entity (window around mentions), entity masking so the model learns context, not company names.</li>
-            <li><strong>Model progression:</strong> baseline logistic regression on n-grams → BiLSTM with attention over entity-mention window → BERT fine-tuning (experimental at time of tenure).</li>
+            <li><strong>Model progression:</strong> logistic regression on n-grams → BiLSTM with attention over entity-mention window → BERT fine-tuning (experimental).</li>
             <li><strong>Financial-domain labels:</strong> "would an investor read this as good for the stock?" — Cohen's kappa tracked for inter-annotator agreement.</li>
-            <li><strong>Social data quality:</strong> spam/bot filtering, cashtag handling, down-weighting low-credibility accounts before aggregation.</li>
             <li><strong>Validation beyond F1:</strong> checked aggregated sentiment vs. next-day abnormal returns without claiming trading performance.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Developed entity-targeted sentiment models for news and social posts (BiLSTM-attention over entity windows), improving macro-F1 6 points over the prior n-gram model on annotated financial data.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-4-1">Developed entity-targeted sentiment models for news and social posts (BiLSTM-attention over entity windows), improving macro-F1 6 points over the prior n-gram model on annotated financial data.<button class="copy-btn" onclick="copyBullet('rb-4-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p4-2">
-      <div class="project-header" onclick="toggle('p4-2')">
-        <div>
-          <div class="project-num">4.2</div>
-          <div class="project-name">NER and Ticker Linking (Entity Disambiguation)</div>
-          <div class="project-context">"Apple", "Delta", "Ford" — linking mentions to the right security identifier is critical for every downstream signal.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p4-2" data-tags="nlp">
+      <div class="pcard-head" onclick="toggleCard('p4-2')">
+        <div><div class="pcard-num">4.2</div><div class="pcard-title">NER and Ticker Linking (Entity Disambiguation)</div>
+          <div class="pcard-blurb">BiLSTM-CRF + gradient-boosted ranker. Linking precision 91% → 96% at constant recall.</div>
+          <div class="pcard-tags"><span class="ptag">nlp</span><span class="ptag">NER</span><span class="ptag">BiLSTM-CRF</span><span class="ptag">entity disambiguation</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
             <li><strong>NER:</strong> BiLSTM-CRF tagger for ORG/PERSON/PRODUCT with financial-domain embeddings.</li>
             <li><strong>Candidate generation:</strong> alias table (company names, former names, abbreviations, tickers) with fuzzy matching.</li>
-            <li><strong>Ranking:</strong> gradient-boosted ranker over alias prior probability, context similarity to company description, co-mentioned entities, exchange/region cues, document source. NIL prediction for no-match.</li>
-            <li><strong>Precision-weighted:</strong> false link pollutes a ticker's news feed — precision weighted heavily over recall in evaluation.</li>
+            <li><strong>Ranking:</strong> gradient-boosted ranker over alias prior probability, context similarity to company description, co-mentioned entities, exchange/region cues. NIL prediction for no-match.</li>
+            <li><strong>Precision-first:</strong> false link pollutes a ticker's news feed — precision heavily weighted over recall.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Improved company-mention-to-ticker linking with a BiLSTM-CRF tagger and gradient-boosted candidate ranker, raising linking precision from 91% to 96% at constant recall.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-4-2">Improved company-mention-to-ticker linking with a BiLSTM-CRF tagger and gradient-boosted candidate ranker, raising linking precision from 91% to 96% at constant recall.<button class="copy-btn" onclick="copyBullet('rb-4-2',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -966,111 +665,75 @@ body {
   </div>
 </section>
 
-<!-- Pratt & Whitney -->
-<section class="section" id="pratt">
-  <div class="section-header">
-    <div class="company-dot">P&W</div>
-    <div class="section-meta">
-      <div class="company-name">Pratt &amp; Whitney</div>
-      <div class="company-role">Software Engineer</div>
-      <div class="company-dates">May 2016 – Aug 2018</div>
-    </div>
+<section class="company-section fade-in" id="pratt">
+  <div class="company-header">
+    <div class="company-badge">P&W</div>
+    <div class="company-info"><div class="company-name">Pratt &amp; Whitney</div><div class="company-role">Software Engineer</div></div>
+    <div class="company-dates">May 2016 – Aug 2018</div>
   </div>
-  <div class="section-focus">
-    Java and C++ for engine health monitoring (EHM) ground systems supporting the PW1000G Geared Turbofan fleet ramp-up. Binary data decoding, ingestion services, REST APIs, and engineering desktop tooling.
-  </div>
+  <div class="company-focus">Java and C++ for engine health monitoring (EHM) ground systems supporting the PW1000G fleet ramp-up. Binary data decoding, 20K+ files/day ingestion, REST APIs, desktop tooling.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <div class="project-card" id="p5-1">
-      <div class="project-header" onclick="toggle('p5-1')">
-        <div>
-          <div class="project-num">5.1</div>
-          <div class="project-name">C++ Engine Data Decoding Library</div>
-          <div class="project-context">Dictionary-driven C++ library decoding binary engine reports — new variants need only a definition file, not code changes.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p5-1" data-tags="cpp">
+      <div class="pcard-head" onclick="toggleCard('p5-1')">
+        <div><div class="pcard-num">5.1</div><div class="pcard-title">C++ Engine Data Decoding Library</div>
+          <div class="pcard-blurb">Dictionary-driven, cross-platform C++ library. New variants need only a definition file. 5× throughput over legacy scripts.</div>
+          <div class="pcard-tags"><span class="ptag">cpp</span><span class="ptag">C++11/14</span><span class="ptag">bit-level decoding</span><span class="ptag">CMake</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>Dictionary-driven:</strong> each parameter described by word offset, bit range, signedness, scale, offset, units in versioned XML/JSON. New engine variant = new definition file.</li>
-            <li><strong>Bit-level decoding:</strong> masks and shifts, sign extension for two's-complement, endianness handling, CRC validation per frame. Corrupt frames reported with exact offset and reason.</li>
+            <li><strong>Dictionary-driven:</strong> each parameter described by word offset, bit range, signedness, scale, offset, units in versioned XML/JSON. New engine variant = new definition file, no code changes.</li>
+            <li><strong>Bit-level decoding:</strong> masks and shifts, sign extension for two's-complement, endianness handling, CRC validation per frame.</li>
             <li><strong>Modern C++11/14:</strong> RAII, smart pointers, const-correct interfaces, exceptions only at API boundary, C API on top for multi-language callers.</li>
-            <li><strong>Performance:</strong> large-block file reads (or mmap), decoder tables built once per dictionary and reused, no per-parameter heap allocations in hot loop.</li>
-            <li><strong>Quality:</strong> GoogleTest with real sanitized files and hand-built edge-case frames; AddressSanitizer + Valgrind in CI; CMake for Linux and Windows.</li>
+            <li><strong>Performance:</strong> large-block file reads (or mmap), decoder tables built once per dictionary, no per-parameter heap allocations in hot loop.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">C++11/14</span><span class="tag">CMake</span><span class="tag">GoogleTest</span>
-            <span class="tag">Valgrind</span><span class="tag">AddressSanitizer</span><span class="tag">cppcheck</span><span class="tag">Jenkins</span>
-          </div>
-        </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built a data-dictionary-driven C++ library for decoding binary engine data reports — new engine variants needed only a definition file — raising decoding throughput 5× over legacy scripts.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-5-1">Built a data-dictionary-driven C++ library for decoding binary engine data reports — new engine variants needed only a definition file — raising decoding throughput 5× over legacy scripts.<button class="copy-btn" onclick="copyBullet('rb-5-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p5-2">
-      <div class="project-header" onclick="toggle('p5-2')">
-        <div>
-          <div class="project-num">5.2</div>
-          <div class="project-name">Java Ingestion Service with Native Decoder Integration</div>
-          <div class="project-context">Reliable, scalable Java service receiving engine data files from airlines and loading decoded results — scaled to 20,000+ files/day during fleet ramp-up.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p5-2" data-tags="java,cpp">
+      <div class="pcard-head" onclick="toggleCard('p5-2')">
+        <div><div class="pcard-num">5.2</div><div class="pcard-title">Java Ingestion Service with Native Decoder (JNI)</div>
+          <div class="pcard-blurb">Spring Boot + JNI with isolated worker processes. Scaled to 20,000+ files/day during fleet ramp-up.</div>
+          <div class="pcard-tags"><span class="ptag">java</span><span class="ptag">JNI</span><span class="ptag">Spring Boot</span><span class="ptag">cpp</span><span class="ptag">JMS</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
-            <li><strong>JNI isolation:</strong> C++ decoder ran in separate worker processes (not in-JVM via JNI directly) so a native crash doesn't take down the JVM. Main service restarts dead workers and quarantines the file.</li>
+            <li><strong>JNI isolation:</strong> C++ decoder runs in separate worker processes — a native crash doesn't take down the JVM. Main service restarts dead workers and quarantines the file.</li>
             <li><strong>Concurrency:</strong> ExecutorService thread pools sized to cores, bounded queues for back-pressure, per-file timeouts.</li>
             <li><strong>Idempotent loads:</strong> JDBC batch inserts keyed by (engine serial, flight, timestamp) — reprocessing never creates duplicates.</li>
-            <li><strong>Reliability:</strong> retries with back-off for transient errors, quarantine for bad files with clear error reason, daily counts of files received/processed/failed per source.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="detail-label">Stack</div>
-          <div class="stack-tags">
-            <span class="tag">Java 8</span><span class="tag">Spring Boot</span><span class="tag">JNI</span>
-            <span class="tag">JMS/ActiveMQ</span><span class="tag">JDBC</span><span class="tag">SQL Server/Oracle</span>
-            <span class="tag">Maven</span><span class="tag">JUnit</span><span class="tag">Mockito</span>
-          </div>
-        </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Developed a Java (Spring Boot) ingestion service integrating the C++ decoder through JNI with isolated worker processes, scaling to 20,000+ files/day during the PW1000G fleet ramp-up.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-5-2">Developed a Java (Spring Boot) ingestion service integrating the C++ decoder through JNI with isolated worker processes, scaling to 20,000+ files/day during the PW1000G fleet ramp-up.<button class="copy-btn" onclick="copyBullet('rb-5-2',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p5-3">
-      <div class="project-header" onclick="toggle('p5-3')">
-        <div>
-          <div class="project-num">5.3</div>
-          <div class="project-name">Java REST API for Fleet Engine Data</div>
-          <div class="project-context">Spring Boot REST API bringing engineer queries from ~30 minutes of manual work to under a second, with RBAC and audit logging for export-controlled data.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p5-3" data-tags="java">
+      <div class="pcard-head" onclick="toggleCard('p5-3')">
+        <div><div class="pcard-num">5.3</div><div class="pcard-title">Java REST API for Fleet Engine Data</div>
+          <div class="pcard-blurb">Spring Boot REST API with RBAC and audit logging. Engineer queries: ~30 min → under a second.</div>
+          <div class="pcard-tags"><span class="ptag">java</span><span class="ptag">Spring Boot</span><span class="ptag">REST API</span><span class="ptag">RBAC</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">What Was Built</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">What Was Built</div>
           <ul class="bullets">
             <li>Search engines by serial, aircraft, or airline; retrieve parameter histories with pagination and filtering.</li>
             <li>Indexed queries on (engine serial, date), caching of fleet summaries.</li>
             <li>Role-based access tied to directory groups; audit logging for export-controlled data access.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built a Spring Boot REST API with role-based access and audit logging for engine data lookups, bringing typical engineer queries from ~30 minutes of manual work to under a second.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-5-3">Built a Spring Boot REST API with role-based access and audit logging for engine data lookups, bringing typical engineer queries from ~30 minutes of manual work to under a second.<button class="copy-btn" onclick="copyBullet('rb-5-3',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -1078,69 +741,54 @@ body {
   </div>
 </section>
 
-<!-- Luster Products -->
-<section class="section" id="luster">
-  <div class="section-header">
-    <div class="company-dot">LST</div>
-    <div class="section-meta">
-      <div class="company-name">Luster Products</div>
-      <div class="company-role">Software Engineer</div>
-      <div class="company-dates">Aug 2014 – Apr 2016</div>
-    </div>
+<section class="company-section fade-in" id="luster">
+  <div class="company-header">
+    <div class="company-badge">LST</div>
+    <div class="company-info"><div class="company-name">Luster Products</div><div class="company-role">Software Engineer</div></div>
+    <div class="company-dates">Aug 2014 – Apr 2016</div>
   </div>
-  <div class="section-focus">
-    Business systems for a consumer hair-care manufacturer: EDI order integration with major retailers, internal sales reporting, and warehouse shipping tools.
-  </div>
+  <div class="company-focus">Business systems for a consumer hair-care manufacturer: EDI order integration with major retailers, automated sales reporting, and warehouse shipping tools.</div>
+  <div class="projects-list">
 
-  <div class="projects">
-
-    <div class="project-card" id="p6-1">
-      <div class="project-header" onclick="toggle('p6-1')">
-        <div>
-          <div class="project-num">6.1</div>
-          <div class="project-name">Retailer EDI Order Integration</div>
-          <div class="project-context">Eliminated manual order entry and retailer compliance chargebacks via automated EDI (850/855/856/810) integration.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p6-1" data-tags="java">
+      <div class="pcard-head" onclick="toggleCard('p6-1')">
+        <div><div class="pcard-num">6.1</div><div class="pcard-title">Retailer EDI Order Integration (850/855/856/810)</div>
+          <div class="pcard-blurb">Eliminated manual order entry for most retail volume and reduced compliance chargebacks.</div>
+          <div class="pcard-tags"><span class="ptag">EDI</span><span class="ptag">C#/.NET</span><span class="ptag">SQL Server</span><span class="ptag">SSIS</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">Technical Deep-Dive</div>
           <ul class="bullets">
             <li>Inbound 850 (purchase order), outbound 855 (PO acknowledgment), 856 (advance ship notice), 810 (invoice).</li>
-            <li>Retailer item numbers and ship-to codes mapped to internal SKUs and locations via cross-reference tables.</li>
+            <li>Retailer item numbers and ship-to codes mapped to internal SKUs via cross-reference tables.</li>
             <li>Validation: unknown items, price mismatches, duplicate POs → exception screen for customer service instead of silent failure.</li>
-            <li>Scheduled polling of EDI provider, retries, full audit log of every document in/out for chargeback disputes.</li>
+            <li>Scheduled polling, retries, full audit log of every document for chargeback disputes.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Built an EDI integration (850/855/856/810) between major retailers and the order system, eliminating manual order entry for most retail volume and reducing compliance chargebacks.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-6-1">Built an EDI integration (850/855/856/810) between major retailers and the order system, eliminating manual order entry for most retail volume and reducing compliance chargebacks.<button class="copy-btn" onclick="copyBullet('rb-6-1',this)">copy</button></div>
         </div>
       </div>
     </div>
 
-    <div class="project-card" id="p6-2">
-      <div class="project-header" onclick="toggle('p6-2')">
-        <div>
-          <div class="project-num">6.2</div>
-          <div class="project-name">Internal Sales Reporting Portal</div>
-          <div class="project-context">Replaced 2 days/week of manual spreadsheet assembly with automated nightly loads, dashboards, and scheduled reports.</div>
-        </div>
-        <div class="toggle-icon">▾</div>
+    <div class="pcard" id="p6-2" data-tags="java">
+      <div class="pcard-head" onclick="toggleCard('p6-2')">
+        <div><div class="pcard-num">6.2</div><div class="pcard-title">Internal Sales Reporting Portal</div>
+          <div class="pcard-blurb">Automated nightly loads, dashboards by brand/customer/region. Replaced ~2 days/week of manual spreadsheet work.</div>
+          <div class="pcard-tags"><span class="ptag">ASP.NET MVC</span><span class="ptag">SQL Server</span><span class="ptag">SSIS</span><span class="ptag">SSRS</span></div>
+        </div><div class="pcard-toggle">▾</div>
       </div>
-      <div class="project-body">
-        <div class="detail-block">
-          <div class="detail-label">Technical Deep-Dive</div>
+      <div class="pcard-body">
+        <div class="detail-block"><div class="detail-lbl">What Was Built</div>
           <ul class="bullets">
-            <li>SSIS nightly loads from order system and retailer sales files, with logging and failure alerts.</li>
-            <li>Reporting schema (fact and dimension tables) for fast summary queries; retail 4-4-5 fiscal calendar in a calendar table.</li>
-            <li>Role-based access: sales reps see only their accounts. SSRS for printable/scheduled reports.</li>
+            <li>SSIS nightly loads from order system and retailer sales files with logging and failure alerts.</li>
+            <li>Reporting schema (fact and dimension tables); retail 4-4-5 fiscal calendar in a calendar dimension.</li>
+            <li>Role-based access: sales reps see only their accounts. SSRS for printable/scheduled email reports.</li>
           </ul>
         </div>
-        <div class="detail-block">
-          <div class="resume-bullet-label">Resume Bullet</div>
-          <div class="resume-bullet">Developed an internal sales reporting portal (ASP.NET MVC, SQL Server, SSIS/SSRS) with automated nightly data loads, replacing ~2 days/week of manual spreadsheet work.</div>
+        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
+          <div class="rbullet" id="rb-6-2">Developed an internal sales reporting portal (ASP.NET MVC, SQL Server, SSIS/SSRS) with automated nightly data loads, replacing ~2 days/week of manual spreadsheet work.<button class="copy-btn" onclick="copyBullet('rb-6-2',this)">copy</button></div>
         </div>
       </div>
     </div>
@@ -1148,79 +796,78 @@ body {
   </div>
 </section>
 
-<!-- AI Tools -->
-<section class="section" id="ai-tools">
-  <div class="section-header">
-    <div class="company-dot">AI</div>
-    <div class="section-meta">
-      <div class="company-name">AI Coding Agents in Daily Work</div>
-      <div class="company-role">Claude Code · Cursor</div>
-      <div class="company-dates">2024 – Present</div>
-    </div>
+<section class="company-section fade-in" id="ai-tools">
+  <div class="company-header">
+    <div class="company-badge">AI</div>
+    <div class="company-info"><div class="company-name">AI Coding Agents in Daily Work</div><div class="company-role">Claude Code · Cursor — test-driven, review-gated, profiling-verified</div></div>
+    <div class="company-dates">2024 – Present</div>
   </div>
-  <div class="section-focus">
-    Responsible, defensible use of AI coding tools — not vibe-coding, but test-driven, review-gated, and always verified with profiling or evals.
-  </div>
-
+  <div class="company-focus">Not vibe-coding. AI tools accelerate scaffolding and analysis; correctness verified with tests and profiling, never on the agent's own claims.</div>
   <div class="ai-grid">
-    <div class="ai-card">
-      <div class="ai-card-title">Kernel & Harness Scaffolding</div>
-      <p>Claude Code scaffolds NKI kernel test harnesses (randomized shapes, reference implementation, tolerance checks). Performance-critical tiling logic written by hand, verified with the profiler.</p>
-    </div>
-    <div class="ai-card">
-      <div class="ai-card-title">Repo-Level Context (CLAUDE.md)</div>
-      <p>CLAUDE.md documents build/test commands, coding conventions, and "never touch" areas so the agent runs the right test suite after each change.</p>
-    </div>
-    <div class="ai-card">
-      <div class="ai-card-title">Test-First Development Loop</div>
-      <p>Ask the agent to write failing tests from a spec, review them, then let it implement until tests pass. Diffs always reviewed before commit.</p>
-    </div>
-    <div class="ai-card">
-      <div class="ai-card-title">Refactors & Migrations</div>
-      <p>Cursor for multi-file refactors (moving eval harnesses to new config schemas). Claude Code for terminal-heavy tasks (benchmark sweeps, log parsing, regression bisection).</p>
-    </div>
-    <div class="ai-card">
-      <div class="ai-card-title">Benchmark Analysis</div>
-      <p>Agents write pandas/matplotlib code to summarize benchmark sweeps into Pareto plots. Data analysis automation without the boilerplate.</p>
-    </div>
-    <div class="ai-card">
-      <div class="ai-card-title">Guardrails</div>
-      <p>No secrets or proprietary model weights in prompts. Agents never push to main. Correctness verified with tests and profiling — never on the agent's own claims.</p>
-    </div>
+    <div class="ai-card"><div class="ai-title">Kernel &amp; Harness Scaffolding</div><p>Claude Code scaffolds NKI kernel test harnesses (randomized shapes, reference implementation, tolerance checks). Performance-critical tiling logic written by hand, verified with the profiler.</p></div>
+    <div class="ai-card"><div class="ai-title">Repo-Level Context (CLAUDE.md)</div><p>CLAUDE.md documents build/test commands, coding conventions, and "never touch" areas so the agent runs the right test suite after each change.</p></div>
+    <div class="ai-card"><div class="ai-title">Test-First Development Loop</div><p>Ask the agent to write failing tests from a spec, review them, then let it implement until tests pass. Diffs always reviewed before commit.</p></div>
+    <div class="ai-card"><div class="ai-title">Refactors &amp; Migrations</div><p>Cursor for multi-file refactors. Claude Code for terminal-heavy tasks: benchmark sweeps, log parsing, regression bisection.</p></div>
+    <div class="ai-card"><div class="ai-title">Benchmark Analysis</div><p>Agents write pandas/matplotlib code to summarize benchmark sweeps into Pareto plots. Data analysis automation without the boilerplate.</p></div>
+    <div class="ai-card"><div class="ai-title">Guardrails</div><p>No secrets or proprietary model weights in prompts. Agents never push to main. Correctness verified with tests and profiling — never the agent's own claim.</p></div>
   </div>
 </section>
 
-<!-- Footer -->
+</div>
+
 <footer class="footer">
-  <div class="footer-left">
-    Built with precision. Last updated <span>2026</span>.
-  </div>
-  <div class="footer-left">
-    <span>github.com/lexfr377</span>
-  </div>
+  <div class="footer-mono">Alexander Flores · <a href="https://github.com/lexfr377/portfolio" target="_blank" rel="noopener">github.com/lexfr377/portfolio</a></div>
+  <div class="footer-mono">Updated 2026</div>
 </footer>
 
 <script>
-function toggle(id) {
-  const card = document.getElementById(id);
-  card.classList.toggle('open');
+function toggleCard(id){document.getElementById(id).classList.toggle('open');}
+
+function copyBullet(id,btn){
+  const el=document.getElementById(id);
+  const text=el.innerText.replace('copy','').trim();
+  navigator.clipboard.writeText(text).then(()=>{
+    btn.textContent='✓';btn.classList.add('copied');
+    setTimeout(()=>{btn.textContent='copy';btn.classList.remove('copied');},1800);
+  }).catch(()=>{
+    const r=document.createRange();r.selectNodeContents(el);
+    window.getSelection().removeAllRanges();window.getSelection().addRange(r);
+  });
 }
 
-function toggleTheme() {
-  const root = document.documentElement;
-  const current = root.getAttribute('data-theme');
-  if (current === 'dark') {
-    root.setAttribute('data-theme', 'light');
-  } else if (current === 'light') {
-    root.removeAttribute('data-theme');
-  } else {
-    root.setAttribute('data-theme', 'dark');
-  }
-  try { localStorage.setItem('theme', root.getAttribute('data-theme') || 'system'); } catch(e) {}
+function filterProjects(tag,btn){
+  document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.pcard').forEach(card=>{
+    if(tag==='all'){card.removeAttribute('data-hidden');}
+    else{
+      const tags=(card.getAttribute('data-tags')||'').split(',');
+      tags.includes(tag)?card.removeAttribute('data-hidden'):card.setAttribute('data-hidden','');
+    }
+  });
 }
 
-try {
-  const saved = localStorage.getItem('theme');
-  if (saved && saved !== 'system') document.documentElement.setAttribute('data-theme', saved);
-} catch(e) {}
+function toggleTheme(){
+  const root=document.documentElement;
+  const cur=root.getAttribute('data-theme');
+  const next=cur==='dark'?'light':(cur==='light'?null:'dark');
+  next?root.setAttribute('data-theme',next):root.removeAttribute('data-theme');
+  try{localStorage.setItem('theme',next||'system');}catch(e){}
+}
+try{const s=localStorage.getItem('theme');if(s&&s!=='system')document.documentElement.setAttribute('data-theme',s);}catch(e){}
+
+const skillObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.skill-bar[data-w]').forEach(bar=>{bar.style.width=bar.getAttribute('data-w');});
+      skillObs.unobserve(e.target);
+    }
+  });
+},{threshold:0.3});
+document.querySelectorAll('.skills-section').forEach(el=>skillObs.observe(el));
+
+const fadeObs=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');fadeObs.unobserve(e.target);}});
+},{threshold:0.08});
+document.querySelectorAll('.fade-in').forEach(el=>fadeObs.observe(el));
 </script>
