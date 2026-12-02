@@ -160,18 +160,6 @@ body{background:var(--bg);color:var(--fg);font-family:var(--sans);font-size:15px
 .stack-row{display:flex;flex-wrap:wrap;gap:5px;margin-top:4px;}
 .stag{font-family:var(--mono);font-size:11px;padding:3px 8px;border-radius:4px;background:var(--surface2);border:1px solid var(--border);color:var(--fg-muted);}
 
-/* RESUME BULLET */
-.rbullet-wrap{margin-top:14px;}
-.rbullet-lbl{font-family:var(--mono);font-size:10px;color:var(--green);letter-spacing:.08em;text-transform:uppercase;margin-bottom:5px;}
-.rbullet{padding:11px 50px 11px 13px;position:relative;background:var(--green-dim);
-  border:1px solid rgba(52,211,153,.2);border-left:2px solid var(--green);border-radius:0 6px 6px 0;
-  font-size:13px;line-height:1.55;color:var(--fg);}
-.copy-btn{position:absolute;right:10px;top:50%;transform:translateY(-50%);background:var(--surface3);
-  border:1px solid var(--border);border-radius:5px;padding:3px 7px;font-family:var(--mono);font-size:10px;
-  color:var(--fg-muted);cursor:pointer;transition:color .15s,background .15s;}
-.copy-btn:hover{color:var(--green);background:var(--green-dim);}
-.copy-btn.copied{color:var(--green);}
-
 /* AI TOOLS */
 .ai-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px;margin-top:20px;}
 .ai-card{background:var(--surface);border:1px solid var(--border);border-radius:10px;padding:16px;}
@@ -342,11 +330,10 @@ button.skill-row:hover .skill-name{color:var(--accent);}
   :root,:root[data-theme]{--bg:#fff;--bg2:#fff;--surface:#fff;--surface2:#f3f5f8;--surface3:#e9edf3;--border:#d5dae1;--border2:#c2c8d0;
     --fg:#111;--fg-muted:#3d4655;--fg-soft:#2b3340;--accent:#0369A1;--accent-dim:transparent;--green:#047857;--green-dim:transparent;color-scheme:light;}
   body{font-size:10.5pt;padding:0;}
-  .nav,.progress,.skip-link,.work-head,.to-top,.hero-actions,.copy-btn,.card-foot,.pcard-toggle,.tl-grid{display:none!important;}
+  .nav,.progress,.skip-link,.work-head,.to-top,.hero-actions,.card-foot,.pcard-toggle,.tl-grid{display:none!important;}
   .fade-in{opacity:1!important;transform:none!important;}
   .pcard-body{display:block!important;animation:none!important;}
   .pcard{break-inside:avoid;box-shadow:none!important;}
-  .rbullet{padding-right:13px;}
   .skill-bar{-webkit-print-color-adjust:exact;print-color-adjust:exact;}
   a{text-decoration:none;}
 }
@@ -554,9 +541,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
         <div class="detail-block"><div class="detail-lbl">Stack</div>
           <div class="stack-row"><span class="stag">Neuron SDK</span><span class="stag">neuronx-cc</span><span class="stag">NxD Inference</span><span class="stag">vLLM (Neuron)</span><span class="stag">PyTorch</span><span class="stag">HuggingFace Transformers</span><span class="stag">Trainium2</span></div>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-1">Ported open-weight LLMs (dense and MoE, up to 405B) to Trainium2 using NxD Inference with tensor/expert parallelism and production-derived shape bucketing, reaching parity with GPU reference logits and cutting time-to-serve for new models from 6 weeks to 2.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -581,9 +565,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Eval gate:</strong> perplexity + task evals (MMLU, GSM8K, code pass@1) + LLM-judge pairwise vs BF16. Release bar: &lt;1% relative drop on each.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-2">Shipped FP8 weight and KV-cache quantization for 70B-class models on Trainium2, raising max batch 1.8× and decode throughput 1.6× with &lt;1% quality regression on an internal eval suite.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -605,9 +586,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Performance stage:</strong> TTFT, TPOT, throughput over 5 warm runs; regression flagged only when drop exceeds max(2%, 3σ historical) to suppress hardware noise.</li>
             <li><strong>Automated bisection:</strong> binary search over component versions (compiler, runtime, NxD library) to identify the offending commit automatically.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-1-3">Created nightly accuracy/performance CI across the model matrix and SDK builds with automated bisection, catching a dozen compiler regressions before release.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -640,9 +618,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Side-by-side eval:</strong> pairwise LLM-as-judge (AutoSxS) on golden prompts + deterministic checks (schema validity, required fields, length).</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-1">Migrated applications from PaLM to Gemini for 15 enterprise customers using a reusable SDK shim and pairwise-evaluation harness, with zero rollback incidents and 30% lower average serving cost.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -666,9 +641,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
         <div class="detail-block"><div class="detail-lbl">Stack</div>
           <div class="stack-row"><span class="stag">Vertex AI Agent Builder</span><span class="stag">Vertex AI Search</span><span class="stag">RAG Engine</span><span class="stag">Vector Search</span><span class="stag">Gemini 1.5 Pro/Flash</span><span class="stag">Cloud Run</span><span class="stag">LangChain</span></div>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-2">Built grounded RAG assistants on Vertex AI Search and Gemini for 3 enterprise customers, raising answer groundedness from 70% to 92% via hybrid retrieval, reranking and citation-gated responses.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -687,9 +659,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Context caching:</strong> cache shared prefix (e.g. 500-page manual) once; query many times at reduced per-query cost — 4× cheaper than uncached for repeated queries.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-3">Built long-context analysis pipelines on Gemini 1.5 Pro with context caching for contract and video review, cutting per-query cost 4× versus uncached and replacing a brittle chunk-and-summarize flow.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -707,9 +676,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Data pipeline:</strong> JSONL input/output pairs; de-duplicated, balanced, held-out from different time windows to prevent leakage.</li>
             <li><strong>Why LoRA:</strong> trains small low-rank matrices, cheap to run, many adapters share one base model, catastrophic forgetting reduced.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-4">Delivered LoRA/adapter-tuned models on Vertex AI for classification and extraction tasks, improving F1 by 8–12 points over the best prompt-only baseline.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -730,9 +696,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li>Red-team prompt set: prompt injection, jailbreaks, PII leakage, harmful content.</li>
             <li>Vertex Pipelines gate blocking any model, prompt or retrieval change without passing the suite.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-2-5">Built a reusable GenAI evaluation and red-teaming framework (Gen AI Evaluation Service + Vertex Pipelines) adopted across 20 customer engagements as a pre-launch gate.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -768,9 +731,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
         <div class="detail-block"><div class="detail-lbl">Stack</div>
           <div class="stack-row"><span class="stag">Vertex AI Pipelines</span><span class="stag">TFX</span><span class="stag">KFP SDK</span><span class="stag">Vertex Feature Store</span><span class="stag">Model Monitoring</span><span class="stag">BigQuery</span><span class="stag">Dataflow</span><span class="stag">Cloud Build</span></div>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-1">Migrated 40 production models from AI Platform to Vertex AI Pipelines with TFX, Feature Store and Model Monitoring, cutting model release time from weeks to 2 days and adding automated skew/drift alerting.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -789,9 +749,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>CX flows:</strong> state machine with pages/flows, webhooks into billing/outage APIs, escalation with context handoff to live agent.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-2">Built a Dialogflow CX virtual agent with an intent taxonomy mined from 1M transcripts, reaching 35% call containment and 90% intent accuracy on production traffic.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -809,9 +766,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li>Per-field confidence thresholds tuned against review cost; normalization (dates, currency, vendor fuzzy matching).</li>
             <li>Uptraining processors on customer documents; measuring field-level precision/recall and straight-through-processing rate.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-3">Deployed Document AI extraction for 2M documents/year with confidence-based human review, raising straight-through processing from 0% to 70% at >97% field accuracy.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -834,9 +788,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
         </div>
         <div class="detail-block"><div class="detail-lbl">Stack</div>
           <div class="stack-row"><span class="stag">Cloud TPU v3/v4</span><span class="stag">TF2 TPUStrategy</span><span class="stag">JAX/Flax</span><span class="stag">XLA</span><span class="stag">GSPMD/pjit</span><span class="stag">TensorBoard profiler</span></div>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-3-4">Tuned TPU v3/v4 pod training for strategic customers, raising MXU utilization from 30% to 65% through input-pipeline fixes, bfloat16 and GSPMD sharding, cutting training time 2.5×.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -869,9 +820,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Validation beyond F1:</strong> checked aggregated sentiment vs. next-day abnormal returns without claiming trading performance.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-4-1">Developed entity-targeted sentiment models for news and social posts (BiLSTM-attention over entity windows), improving macro-F1 6 points over the prior n-gram model on annotated financial data.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -890,9 +838,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Ranking:</strong> gradient-boosted ranker over alias prior probability, context similarity to company description, co-mentioned entities, exchange/region cues. NIL prediction for no-match.</li>
             <li><strong>Precision-first:</strong> false link pollutes a ticker's news feed — precision heavily weighted over recall.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-4-2">Improved company-mention-to-ticker linking with a BiLSTM-CRF tagger and gradient-boosted candidate ranker, raising linking precision from 91% to 96% at constant recall.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -925,9 +870,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Performance:</strong> large-block file reads (or mmap), decoder tables built once per dictionary, no per-parameter heap allocations in hot loop.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-1">Built a data-dictionary-driven C++ library for decoding binary engine data reports — new engine variants needed only a definition file — raising decoding throughput 5× over legacy scripts.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -946,9 +888,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li><strong>Idempotent loads:</strong> JDBC batch inserts keyed by (engine serial, flight, timestamp) — reprocessing never creates duplicates.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-2">Developed a Java (Spring Boot) ingestion service integrating the C++ decoder through JNI with isolated worker processes, scaling to 20,000+ files/day during the PW1000G fleet ramp-up.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -966,9 +905,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li>Indexed queries on (engine serial, date), caching of fleet summaries.</li>
             <li>Role-based access tied to directory groups; audit logging for export-controlled data access.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-5-3">Built a Spring Boot REST API with role-based access and audit logging for engine data lookups, bringing typical engineer queries from ~30 minutes of manual work to under a second.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -1001,9 +937,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li>Scheduled polling, retries, full audit log of every document for chargeback disputes.</li>
           </ul>
         </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-6-1">Built an EDI integration (850/855/856/810) between major retailers and the order system, eliminating manual order entry for most retail volume and reducing compliance chargebacks.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
-        </div>
       </div>
     </div>
 
@@ -1021,9 +954,6 @@ button.skill-row:hover .skill-name{color:var(--accent);}
             <li>Reporting schema (fact and dimension tables); retail 4-4-5 fiscal calendar in a calendar dimension.</li>
             <li>Role-based access: sales reps see only their accounts. SSRS for printable/scheduled email reports.</li>
           </ul>
-        </div>
-        <div class="rbullet-wrap"><div class="rbullet-lbl">Resume Bullet</div>
-          <div class="rbullet" id="rb-6-2">Developed an internal sales reporting portal (ASP.NET MVC, SQL Server, SSIS/SSRS) with automated nightly data loads, replacing ~2 days/week of manual spreadsheet work.<button class="copy-btn" type="button" aria-label="Copy this resume bullet">copy</button></div>
         </div>
       </div>
     </div>
@@ -1146,9 +1076,7 @@ button.skill-row:hover .skill-name{color:var(--accent);}
     head.tabIndex = 0;
     head.setAttribute('aria-expanded', String(c.classList.contains('open')));
     head.setAttribute('aria-controls', body.id);
-    const clone = c.cloneNode(true);
-    $$('.copy-btn', clone).forEach((b) => b.remove());
-    c._text = clone.textContent.toLowerCase().replace(/\s+/g, ' ');
+    c._text = c.textContent.toLowerCase().replace(/\s+/g, ' ');
   });
 
   /* Search + focus-area filters. "a | b" means a OR b; words within a term are ANDed. */
@@ -1180,7 +1108,7 @@ button.skill-row:hover .skill-name{color:var(--accent);}
       const walker = document.createTreeWalker(c, NodeFilter.SHOW_TEXT);
       let node;
       while ((node = walker.nextNode())) {
-        if (node.parentElement.closest('.copy-btn, .card-foot')) continue;
+        if (node.parentElement.closest('.card-foot')) continue;
         const text = node.data.toLowerCase();
         words.forEach((w) => {
           for (let i = text.indexOf(w); i !== -1; i = text.indexOf(w, i + w.length)) {
@@ -1246,35 +1174,13 @@ button.skill-row:hover .skill-name{color:var(--accent);}
     autoOpened.clear();
   });
 
-  /* Copy a resume bullet (without the button's own label) */
-  const copyBullet = async (btn) => {
-    const rb = btn.closest('.rbullet');
-    const clone = rb.cloneNode(true);
-    $$('.copy-btn', clone).forEach((b) => b.remove());
-    const text = clone.textContent.replace(/\s+/g, ' ').trim();
-    try {
-      await navigator.clipboard.writeText(text);
-      btn.textContent = '✓';
-      btn.classList.add('copied');
-    } catch (e) {
-      const r = document.createRange();
-      r.selectNodeContents(rb);
-      const sel = window.getSelection();
-      sel.removeAllRanges();
-      sel.addRange(r);
-    }
-    setTimeout(() => { btn.textContent = 'copy'; btn.classList.remove('copied'); }, 1800);
-  };
-
-  /* One delegated click handler: tags, skills, card toggles, copy buttons */
+  /* One delegated click handler: tags, skills, card toggles */
   document.addEventListener('click', (e) => {
     const t = e.target;
     const ptag = t.closest('.ptag');
     if (ptag) { searchFor(ptag.textContent.trim()); return; }
     const skill = t.closest('.skill-row[data-q]');
     if (skill) { searchFor(skill.dataset.q); return; }
-    const copy = t.closest('.copy-btn');
-    if (copy) { copyBullet(copy); return; }
     const head = t.closest('.pcard-head');
     if (head) {
       const c = head.closest('.pcard');
